@@ -197,6 +197,8 @@ test("browse without starting sound, switch in place and keep the listener’s s
   request,
 }) => {
   const catalog: CatalogueEntry[] = await (await request.get("/catalog.json")).json()
+  // Each switch decodes a complete recording and plays through a loop boundary.
+  test.setTimeout(15000 + catalog.length * 8000)
   const assets: string[] = []
   const errors: string[] = []
   page.on("pageerror", (error) => errors.push(error.message))
