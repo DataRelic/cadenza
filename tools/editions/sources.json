@@ -1,0 +1,95 @@
+[
+  {
+    "slug": "gymnopedie-no-1",
+    "source": "SatieE/gymnopedie_1/gymnopedie_1.ly",
+    "sha256": "420a52244e9fbe106dd33ba2cac84414fd66e0d01c6d472205bad39678d4ce04",
+    "mutopia": 37,
+    "editor": "Evin Robertson",
+    "title": "Gymnopédie No. 1",
+    "composer": "Erik Satie",
+    "meter": [3, 4],
+    "keys": {
+      "1": [2, "major"]
+    },
+    "tempo": 70,
+    "bars": 78,
+    "notes": 469,
+    "attacks": 455,
+    "upper": "treble",
+    "left": ["accomp", "othervoice"],
+    "right": [],
+    "clefs": {
+      "1": "GF"
+    }
+  },
+  {
+    "slug": "revolutionary-etude",
+    "source": "ChopinFF/O10/op-10-12-wfi/op-10-12-wfi.ly",
+    "sha256": "3f68c0b7fcec5af44f4d41b55a1ec02d8c51a01aeece9cd4bae348a96556d0f1",
+    "mutopia": 743,
+    "editor": "Roland Goretzki",
+    "title": "Revolutionary Étude",
+    "composer": "Frédéric Chopin",
+    "meter": [4, 4],
+    "keys": {
+      "1": [-3, "minor"]
+    },
+    "tempo": 160,
+    "bars": 84,
+    "notes": 2105,
+    "attacks": 2082,
+    "upper": "up",
+    "left": ["links"],
+    "right": ["rechts"],
+    "clefs": {
+      "1": "GF",
+      "5": "GG",
+      "6": "GF",
+      "45": "GG",
+      "46": "GF",
+      "81": "GG",
+      "82": "GF"
+    }
+  },
+  {
+    "slug": "clair-de-lune",
+    "source": "DebussyC/L75/debussy_Ste_Bergamesq_Clair/debussy_Ste_Bergamesq_Clair.ly",
+    "sha256": "c1c58f806a8939fc5a157707ea479403abb9655a4820b25bb6b98e39fd781e7a",
+    "mutopia": 1778,
+    "editor": "Keith OHara",
+    "title": "Clair de lune",
+    "composer": "Claude Debussy",
+    "meter": [9, 8],
+    "keys": {
+      "1": [-5, "major"],
+      "37": [4, "minor"],
+      "43": [-5, "major"]
+    },
+    "tempo": 63,
+    "bars": 72,
+    "notes": 1683,
+    "attacks": 1494,
+    "upper": "upper",
+    "left": ["blue", "grey"],
+    "right": ["red", "green"],
+    "clefs": {
+      "1": "GG",
+      "7": "GF",
+      "16": "GG",
+      "17": "GF",
+      "18": "GG",
+      "19": "GF",
+      "25": "GG",
+      "27": "GF",
+      "34": "GG",
+      "35": "GF",
+      "37": "GG",
+      "42": "GF",
+      "47": "GG",
+      "56": "GF",
+      "69": "GG",
+      "70": "GF",
+      "72": "GG"
+    }
+  }
+]

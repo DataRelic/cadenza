@@ -1,0 +1,270 @@
+{
+  "title": "Revolutionary Étude",
+  "composer": "Frédéric Chopin",
+  "collection": "Étude in C Minor",
+  "catalogue": "Op. 10 No. 12",
+  "year": "1831",
+  "score": "score.musicxml",
+  "art": "beacon.webp",
+  "description": "Follow the left hand from the first falling run. It climbs, turns back and dives again, barely stopping even when the right hand breaks into emphatic octaves. Near the end the music grows quiet enough to hear two low notes rocking back and forth. Both hands then plunge together into four great chords, the last blazing in C major.",
+  "scene": {
+    "accent": "#ffc08c",
+    "surface": "#201217",
+    "shadow": "#170d13",
+    "focus": [43, 25],
+    "lookahead": 2.55,
+    "atmosphere": "rain"
+  },
+  "parts": [
+    {
+      "id": "P1",
+      "instrument": "Grand piano",
+      "family": "keyboard",
+      "staves": [
+        {
+          "number": 1,
+          "name": "Right hand",
+          "color": "#ffce67",
+          "voices": [1, 2, 3, 4]
+        },
+        {
+          "number": 2,
+          "name": "Left hand",
+          "color": "#ff7059",
+          "voices": [5, 6, 7, 8]
+        }
+      ]
+    }
+  ],
+  "credit": {
+    "edition": "Roland Goretzki · Mutopia Project",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=743",
+    "license": "Public domain",
+    "licenseUrl": "https://www.mutopiaproject.org/legal.html#publicdomain"
+  },
+  "analysis": [
+    {
+      "from": 1,
+      "to": 8,
+      "name": "Downpour",
+      "description": "A sharp chord and a tumbling run"
+    },
+    {
+      "from": 9,
+      "to": 14,
+      "name": "The theme",
+      "description": "Octaves rise above the left hand"
+    },
+    {
+      "from": 15,
+      "to": 20,
+      "name": "Chromatic fall",
+      "description": "The bass sinks by semitones"
+    },
+    {
+      "from": 21,
+      "to": 24,
+      "name": "Answer",
+      "description": "The dotted rhythm returns"
+    },
+    {
+      "from": 25,
+      "to": 28,
+      "name": "Gathering force",
+      "description": "The chords press closer together"
+    },
+    {
+      "from": 29,
+      "to": 36,
+      "name": "Changing keys",
+      "description": "The same call in new harmonies"
+    },
+    {
+      "from": 37,
+      "to": 40,
+      "name": "Crest",
+      "description": "Chords ring out at fortissimo"
+    },
+    {
+      "from": 41,
+      "to": 48,
+      "name": "The return",
+      "description": "The opening cascade breaks loose"
+    },
+    {
+      "from": 49,
+      "to": 56,
+      "name": "Variation",
+      "description": "Triplets reshape the octave theme"
+    },
+    {
+      "from": 57,
+      "to": 64,
+      "name": "Second surge",
+      "description": "The hands pull in opposite directions"
+    },
+    {
+      "from": 65,
+      "to": 70,
+      "name": "High tide",
+      "description": "A long G over the moving bass"
+    },
+    {
+      "from": 71,
+      "to": 76,
+      "name": "Receding",
+      "description": "The upper voices begin to soften"
+    },
+    {
+      "from": 77,
+      "to": 80,
+      "name": "Under the breath",
+      "description": "Low F and C rock back and forth"
+    },
+    {
+      "from": 81,
+      "to": 84,
+      "name": "Coda",
+      "description": "A final descent into C major"
+    }
+  ],
+  "performance": {
+    "tailSec": 2.6,
+    "accent": [4, -4, -1, 0, 2, -3, 0, -1, 3, -4, -1, 1, 1, -3, 1, -2],
+    "rubatoMs": [0, 5, 4, 0, -2, 3, 2, -1, 0, 6, 3, -1, -3, 4, 1, -3],
+    "piano": {
+      "lowerBalance": -7,
+      "melodyBoost": 4,
+      "releaseSec": 0.53,
+      "room": 0.86,
+      "pedal": [
+        [1, 4, 4],
+        [9, 24, 4],
+        [25, 28, 2],
+        [29, 40, 4],
+        [41, 44, 4],
+        [49, 70, 4],
+        [71, 80, 2],
+        [83, 84, 2]
+      ],
+      "gainDb": 2.4
+    },
+    "phrasing": [
+      [1, 0.82, 84],
+      [1.3, 0.96, 77],
+      [2, 1, 69],
+      [2.8, 0.93, 65],
+      [3, 0.87, 82],
+      [3.3, 0.98, 74],
+      [4, 0.97, 70],
+      [4.9, 0.86, 64],
+      [5, 0.94, 78],
+      [6, 0.99, 74],
+      [7, 1.01, 80],
+      [8, 0.96, 83],
+      [8.95, 0.8, 81],
+      [9, 0.88, 77],
+      [9.6, 0.96, 65],
+      [10.45, 0.89, 65],
+      [10.7, 0.85, 75],
+      [11, 0.88, 85],
+      [11.65, 0.91, 56],
+      [12, 0.93, 64],
+      [12.9, 0.87, 79],
+      [13, 0.88, 84],
+      [13.62, 0.92, 57],
+      [14, 0.95, 66],
+      [15, 0.93, 76],
+      [16, 0.95, 69],
+      [17, 0.98, 74],
+      [18, 0.94, 77],
+      [18.86, 0.8, 67],
+      [19, 0.91, 75],
+      [19.6, 0.96, 65],
+      [20.6, 0.91, 56],
+      [21, 0.89, 72],
+      [21.6, 0.91, 54],
+      [22, 0.95, 65],
+      [23, 0.9, 82],
+      [23.6, 0.93, 57],
+      [24, 0.97, 65],
+      [24.8, 0.89, 61],
+      [25, 0.89, 54],
+      [26, 0.94, 62],
+      [27, 0.97, 70],
+      [28, 0.99, 79],
+      [28.85, 0.85, 83],
+      [29, 0.88, 78],
+      [30, 0.95, 70],
+      [31, 0.9, 76],
+      [32, 0.96, 68],
+      [33, 0.91, 73],
+      [34, 0.95, 74],
+      [35, 0.97, 79],
+      [36, 0.99, 84],
+      [36.9, 0.9, 86],
+      [37, 0.89, 88],
+      [38, 0.93, 83],
+      [39, 0.96, 85],
+      [40, 0.95, 89],
+      [40.9, 0.79, 83],
+      [41, 0.86, 89],
+      [41.4, 0.97, 79],
+      [42, 1, 72],
+      [43, 0.94, 84],
+      [44, 0.99, 76],
+      [44.87, 0.88, 72],
+      [45, 0.96, 82],
+      [46, 1, 80],
+      [47, 1.01, 83],
+      [48, 0.95, 85],
+      [48.9, 0.81, 82],
+      [49, 0.89, 76],
+      [49.5, 0.96, 67],
+      [50.57, 0.87, 66],
+      [51, 0.9, 84],
+      [51.6, 0.93, 59],
+      [52, 0.94, 66],
+      [53, 0.88, 83],
+      [54, 0.95, 71],
+      [54.91, 0.83, 62],
+      [55, 0.88, 73],
+      [56, 0.92, 68],
+      [57, 0.94, 77],
+      [58, 0.96, 69],
+      [59, 0.91, 72],
+      [60, 0.96, 66],
+      [61, 0.88, 78],
+      [62, 0.95, 69],
+      [63, 0.98, 77],
+      [64, 0.96, 81],
+      [65, 0.88, 88],
+      [66, 0.93, 79],
+      [67, 0.9, 83],
+      [68, 0.97, 78],
+      [68.9, 0.81, 78],
+      [69, 0.85, 86],
+      [69.33, 0.94, 55],
+      [70, 0.92, 57],
+      [71, 0.9, 52],
+      [72, 0.94, 57],
+      [73, 0.91, 56],
+      [74, 0.95, 60],
+      [75, 0.9, 54],
+      [76, 0.87, 52],
+      [77, 0.88, 48],
+      [78, 0.91, 45],
+      [79, 0.86, 48],
+      [80, 0.79, 45],
+      [80.73, 0.65, 61],
+      [80.94, 0.58, 72],
+      [81, 0.91, 85],
+      [81.3, 1, 78],
+      [82, 1.02, 82],
+      [82.8, 0.83, 88],
+      [83, 0.77, 89],
+      [83.5, 0.71, 91],
+      [84, 0.63, 93]
+    ]
+  }
+}

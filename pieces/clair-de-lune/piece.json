@@ -1,0 +1,252 @@
+{
+  "title": "Clair de lune",
+  "composer": "Claude Debussy",
+  "collection": "Suite bergamasque",
+  "catalogue": "L. 75 · III",
+  "year": "1905",
+  "score": "score.musicxml",
+  "art": "wisteria.webp",
+  "description": "The first sound arrives just after the beat. Both hands begin high on the keyboard, leaving the bass conspicuously empty. When the low notes finally open out into rippling arpeggios, listen for a slower song above them. In the last few measures those ripples return in fragments, slipping away between the rests.",
+  "scene": {
+    "accent": "#ebc6e5",
+    "surface": "#151327",
+    "shadow": "#0e1020",
+    "focus": [43, 13],
+    "lookahead": 4.15,
+    "atmosphere": "petals"
+  },
+  "parts": [
+    {
+      "id": "P1",
+      "instrument": "Grand piano",
+      "family": "keyboard",
+      "staves": [
+        {
+          "number": 1,
+          "name": "Right hand",
+          "color": "#ffa6d7",
+          "voices": [1, 2, 3, 4]
+        },
+        {
+          "number": 2,
+          "name": "Left hand",
+          "color": "#7cd1ff",
+          "voices": [5, 6, 7, 8]
+        }
+      ]
+    }
+  ],
+  "credit": {
+    "edition": "Keith OHara · Mutopia Project",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778",
+    "license": "Public domain",
+    "licenseUrl": "https://www.mutopiaproject.org/legal.html#publicdomain"
+  },
+  "analysis": [
+    {
+      "from": 1,
+      "to": 8,
+      "name": "Moonrise",
+      "description": "Soft thirds after a breath of silence"
+    },
+    {
+      "from": 9,
+      "to": 14,
+      "name": "An answer",
+      "description": "The opening phrase reaches higher"
+    },
+    {
+      "from": 15,
+      "to": 18,
+      "name": "Tempo rubato",
+      "description": "Chords lean across the beat"
+    },
+    {
+      "from": 19,
+      "to": 24,
+      "name": "A rising tide",
+      "description": "The chords gather weight and speed"
+    },
+    {
+      "from": 25,
+      "to": 26,
+      "name": "Suspension",
+      "description": "Rolled chords fade into stillness"
+    },
+    {
+      "from": 27,
+      "to": 32,
+      "name": "Un poco mosso",
+      "description": "Arpeggios flow beneath the melody"
+    },
+    {
+      "from": 33,
+      "to": 36,
+      "name": "Widening arcs",
+      "description": "The hands fan out across the keys"
+    },
+    {
+      "from": 37,
+      "to": 42,
+      "name": "En animant",
+      "description": "A surge into C sharp minor"
+    },
+    {
+      "from": 43,
+      "to": 46,
+      "name": "Calmato",
+      "description": "D flat major returns softly"
+    },
+    {
+      "from": 47,
+      "to": 50,
+      "name": "Falling away",
+      "description": "The motion gradually slackens"
+    },
+    {
+      "from": 51,
+      "to": 54,
+      "name": "Tempo primo",
+      "description": "The opening melody floats higher"
+    },
+    {
+      "from": 55,
+      "to": 58,
+      "name": "Afterglow",
+      "description": "A shimmer of broken chords"
+    },
+    {
+      "from": 59,
+      "to": 65,
+      "name": "Recollection",
+      "description": "Fragments of the first phrase"
+    },
+    {
+      "from": 66,
+      "to": 72,
+      "name": "Morendo",
+      "description": "The last ripples fade into silence"
+    }
+  ],
+  "performance": {
+    "tailSec": 3.5,
+    "accent": [2, -3, 0, 1, -2, -4, 0, -1, -5],
+    "rubatoMs": [0, 28, 12, -4, 20, 5, -12, 8, -4],
+    "piano": {
+      "lowerBalance": -3,
+      "melodyBoost": 5,
+      "releaseSec": 1.24,
+      "room": 1.26,
+      "pedal": [
+        [1, 14, 1],
+        [15, 24, 3],
+        [25, 26, 1],
+        [27, 50, 3],
+        [51, 54, 1],
+        [55, 65, 3],
+        [66, 72, 1]
+      ],
+      "gainDb": 5.4
+    },
+    "phrasing": [
+      [1, 0.87, 39],
+      [1.45, 0.95, 44],
+      [2, 0.99, 45],
+      [2.65, 0.91, 38],
+      [3, 0.95, 41],
+      [4, 1, 46],
+      [4.8, 0.85, 38],
+      [5, 0.94, 41],
+      [6, 1.02, 47],
+      [6.67, 1, 48],
+      [7, 0.94, 45],
+      [8, 0.89, 39],
+      [8.8, 0.74, 34],
+      [9, 0.88, 40],
+      [10, 0.99, 48],
+      [11, 0.95, 43],
+      [12, 1.02, 49],
+      [12.68, 0.97, 44],
+      [13, 0.94, 41],
+      [14, 0.88, 36],
+      [14.68, 0.76, 34],
+      [15, 0.86, 39],
+      [15.65, 0.97, 46],
+      [16, 0.86, 39],
+      [16.4, 0.95, 44],
+      [17, 0.84, 42],
+      [17.71, 1, 49],
+      [18, 0.88, 42],
+      [18.6, 0.93, 46],
+      [19, 0.94, 47],
+      [20, 0.99, 52],
+      [21, 1.04, 55],
+      [22, 1.08, 60],
+      [23, 1.13, 65],
+      [24, 1.06, 62],
+      [24.8, 0.82, 50],
+      [25, 0.78, 45],
+      [25.5, 0.87, 43],
+      [26, 0.78, 39],
+      [26.8, 0.66, 33],
+      [27, 1.03, 39],
+      [28, 1.13, 44],
+      [29, 1.17, 50],
+      [29.8, 1.07, 46],
+      [30, 1.11, 42],
+      [31, 1.17, 46],
+      [32, 1.19, 51],
+      [32.87, 1.05, 46],
+      [33, 1.11, 48],
+      [34, 1.19, 55],
+      [35, 1.17, 50],
+      [36, 1.22, 55],
+      [36.86, 1.07, 51],
+      [37, 1.13, 53],
+      [38, 1.21, 56],
+      [39, 1.25, 61],
+      [40, 1.28, 66],
+      [40.72, 1.19, 69],
+      [41, 1.05, 74],
+      [41.45, 1.16, 68],
+      [42, 1.08, 59],
+      [42.8, 0.85, 42],
+      [43, 0.97, 40],
+      [44, 1.09, 45],
+      [45, 1.12, 49],
+      [46, 1.09, 44],
+      [47, 1.07, 42],
+      [48, 1.11, 46],
+      [49, 0.99, 41],
+      [50, 0.93, 37],
+      [50.85, 0.71, 33],
+      [51, 0.85, 41],
+      [52, 0.97, 46],
+      [52.65, 0.91, 40],
+      [53, 0.94, 41],
+      [54, 0.98, 44],
+      [54.8, 0.85, 39],
+      [55, 1.01, 42],
+      [56, 1.08, 46],
+      [57, 1.06, 45],
+      [58, 0.98, 40],
+      [58.8, 0.78, 35],
+      [59, 0.86, 40],
+      [60, 0.97, 46],
+      [61, 0.94, 42],
+      [62, 1.01, 47],
+      [63, 0.95, 42],
+      [64, 0.91, 40],
+      [65, 0.87, 35],
+      [65.8, 0.74, 33],
+      [66, 0.87, 34],
+      [67, 0.96, 39],
+      [68, 0.97, 41],
+      [69, 0.91, 37],
+      [70, 0.88, 34],
+      [71, 0.78, 32],
+      [71.7, 0.67, 31],
+      [72, 0.66, 32]
+    ]
+  }
+}

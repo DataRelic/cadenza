@@ -1,0 +1,24 @@
+Cadenza creative assets
+Copyright (c) 2026 DataRelic
+
+To the extent DataRelic holds rights in them, Cadenza's original artwork,
+illustrations, icons, textures, screenshots, programme notes, editorial
+score contributions, phrasing, arrangements and rendered performances
+are licensed under Creative Commons Attribution 4.0 International.
+This includes creative content embedded in source files or manifests.
+
+https://creativecommons.org/licenses/by/4.0/
+The full terms are in CC-BY-4.0.txt.
+
+Suggested credit
+Cadenza by DataRelic, https://cadenza.datarelic.dev/ (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Identify the material you used, indicate any changes and keep applicable
+third-party credits. The licence does not imply endorsement.
+
+Public-domain material remains public domain. Third-party editions,
+recordings, fonts and software retain their own terms. See PROVENANCE.md
+in the source repository and third-party.txt and fonts.txt in the built
+site. The original software and its technical documentation are covered
+by the MIT licence in LICENSE.

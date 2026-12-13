@@ -1,0 +1,57 @@
+name: Check Cadenza
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.5"
+          enable-cache: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/cadenza/salamander
+            ~/.cache/cadenza/vsco-2-ce
+          key: samples-${{ hashFiles('tools/*_sources.json', 'pieces/**/*.musicxml', 'pieces/**/piece.json') }}
+          restore-keys: samples-
+      - run: pnpm install --frozen-lockfile
+      - name: Check formatting and types
+        run: |
+          pnpm lint
+          pnpm typecheck
+          uvx ruff@0.15.13 check tools tests
+          uvx ruff@0.15.13 format --check tools tests
+      - run: pnpm test
+      - run: pnpm test:samples
+      - run: python3 tools/editions/mountain_king.py
+      - name: Prepare the runner for audio and browser tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg pulseaudio pulseaudio-utils
+          pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm build
+      - run: pnpm test:audio
+      - name: Exercise all three browser engines
+        run: |
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=cadenza
+          pactl set-default-sink cadenza
+          pnpm test:e2e

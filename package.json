@@ -1,0 +1,41 @@
+{
+  "name": "cadenza",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@11.1.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.19.5",
+    "@xmldom/xmldom": "^0.9.12",
+    "typescript": "^7.0.2",
+    "verovio": "^6.4.1",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2"
+  },
+  "scripts": {
+    "dev": "pnpm generate && vite",
+    "score": "node tools/build.ts --score-only",
+    "generate": "node tools/build.ts",
+    "build": "pnpm generate && pnpm typecheck && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "preview": "vite preview",
+    "test:performance": "FULL_PLAYBACK=1 playwright test live.spec.ts --project=${CADENZA_BROWSER:-chromium}",
+    "test:audio": "uv run --script tools/verify_audio.py",
+    "test:samples": "python3 -m unittest discover -s tests -p \"*_test.py\""
+  }
+}

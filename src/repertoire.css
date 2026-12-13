@@ -1,0 +1,387 @@
+/* The artwork stays visible to the edges of each record sleeve. */
+#library {
+  --edge: clamp(20px, 2.45vw, 42px);
+  --gap: clamp(12px, 1.3vw, 24px);
+  padding: 0;
+  color: inherit;
+  margin: auto;
+  background: linear-gradient(150deg, #142135 0%, #0b1423 41%, #07111d);
+  border: 1px solid #caaf7e54;
+  border-radius: 20px;
+  max-width: calc(100% - var(--gutter) * 2);
+  width: min(1130px, 131dvh);
+  max-height: calc(100dvh - var(--top) - var(--bottom) - 48px);
+  box-shadow:
+    0 24px 120px #010613a6,
+    inset 0 1px 0 #f6e1ba0a;
+  overflow: hidden;
+}
+#library[open] {
+  display: flex;
+  flex-direction: column;
+}
+#library::backdrop {
+  background: #030812ae;
+  backdrop-filter: blur(10px);
+}
+.library-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: none;
+  padding: calc(var(--edge) * 0.84) calc(var(--edge) - 10px) calc(var(--edge) * 0.77) var(--edge);
+}
+.library-heading h2 {
+  font: 500 clamp(36px, 3.3vw, 56px) / 1 var(--serif);
+  letter-spacing: -0.03em;
+}
+#library-count {
+  margin-left: auto;
+  font-size: clamp(12px, 1vw, 16px);
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: #e4d7bd;
+}
+#dismiss-library {
+  border-radius: 50%;
+  position: relative;
+  color: #f4efe7;
+}
+#dismiss-library::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #f4e3c33d;
+  border-radius: 50%;
+}
+#dismiss-library:hover {
+  background: #fff1;
+}
+#works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: var(--gap);
+  overflow: auto;
+  padding: 6px var(--edge) var(--edge);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.work-card {
+  width: 100%;
+  aspect-ratio: 2.08;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  text-align: left;
+  position: relative;
+  isolation: isolate;
+  border-radius: 12px;
+  background: var(--shadow, #061321);
+  overflow: hidden;
+  padding: 5%;
+  container-type: inline-size;
+  color: #fff9eb;
+  box-shadow: 0 2px 6px #0001;
+}
+.card-verb {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.work-card img,
+.work-card::after,
+.work-card::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.work-card img {
+  object-fit: cover;
+  z-index: -3;
+}
+.work-card::before {
+  content: "";
+  background: linear-gradient(
+    180deg,
+    #040a1512 0%,
+    #02081305 26%,
+    #04071345 45%,
+    #020816bd 76%,
+    #020913f2 100%
+  );
+  z-index: -2;
+}
+.work-card::after {
+  content: "";
+  box-shadow: 0 0 0 1px #fff3d62e inset;
+}
+.work-card[aria-current="true"]::after {
+  box-shadow: 0 0 0 1.5px var(--tint) inset;
+}
+.work-card .selection {
+  display: none;
+  position: absolute;
+  top: 7%;
+  left: 4.7%;
+  border-radius: 50px;
+  color: var(--tint);
+  background: #04101ed9;
+  align-items: center;
+  gap: 0.6em;
+  letter-spacing: 0.08em;
+  font-weight: 650;
+  font-size: clamp(10px, 2.4cqw, 14px);
+  padding: 0.48em 0.94em;
+  line-height: 1.35;
+}
+.work-card[aria-current="true"] .selection {
+  display: inline-flex;
+}
+.selection i {
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  height: 0.53em;
+  width: 0.53em;
+  border-radius: 50%;
+}
+.card-caption,
+.card-action {
+  display: grid;
+  align-items: center;
+}
+.card-caption {
+  flex: 1;
+  gap: clamp(5px, 1.7cqw, 10px);
+  text-shadow: 0 1px 5px #0009;
+  padding-right: 8px;
+}
+.card-caption .card-artist {
+  font-size: clamp(9px, 2.55cqw, 14px);
+  letter-spacing: 0.182em;
+  color: var(--tint);
+}
+.card-title {
+  color: #fffaf0;
+  font: 500 8.15cqw / 1.05 var(--serif);
+  letter-spacing: -0.028em;
+}
+.card-action {
+  justify-items: center;
+  gap: clamp(4px, 1.6cqw, 8px);
+}
+.disc {
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff4e594;
+  border-radius: 50%;
+  width: clamp(33px, 10.3cqw, 50px);
+  aspect-ratio: 1;
+  background: #030e1e6b;
+  color: #fff9ee;
+}
+.disc svg {
+  width: 44%;
+  height: 44%;
+}
+.work-card[aria-busy="true"] svg {
+  animation: spin 0.9s linear infinite;
+}
+.length {
+  font-size: clamp(11px, 2.78cqw, 15px);
+  font-weight: 600;
+  color: #f5eee4;
+  font-variant-numeric: tabular-nums;
+}
+.work-card:active {
+  transform: scale(0.986);
+}
+.work-card:focus-visible {
+  outline-color: var(--tint);
+  border-radius: 12px;
+}
+.library-message {
+  color: #ffe1b7;
+  font-size: 14px;
+  padding: 0 var(--edge) 18px;
+}
+@media (min-width: 741px), (orientation: landscape) {
+  .compact .work-card {
+    aspect-ratio: 2.54;
+  }
+  .compact .featured {
+    grid-column: 1 / -1;
+    aspect-ratio: 5.48;
+    padding: 2.45%;
+  }
+  .featured .card-title {
+    font-size: 4.12cqw;
+  }
+  .featured .card-artist {
+    font-size: clamp(9px, 1.24cqw, 14px);
+  }
+  .featured .selection {
+    left: 2.4%;
+    font-size: clamp(10px, 1.16cqw, 14px);
+  }
+  .featured .disc {
+    width: clamp(33px, 5cqw, 50px);
+  }
+  .featured .length {
+    font-size: clamp(11px, 1.34cqw, 15px);
+  }
+  .featured::before {
+    background:
+      linear-gradient(90deg, #020b18bc, #020b1852 33%, transparent 52%, #03101a20 74%, #03101a8c),
+      linear-gradient(0deg, #020a16ae, transparent 63%);
+  }
+}
+@media (min-width: 1000px) and (min-height: 640px) {
+  #works.triples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .triples .work-card:not(.featured) {
+    aspect-ratio: 1.8;
+  }
+  .triples .featured {
+    aspect-ratio: 4.86;
+  }
+}
+@media (hover: hover) {
+  .work-card:hover .disc,
+  .work-card:focus-visible .disc {
+    color: #0e101d;
+    background: var(--tint);
+    border-color: var(--tint);
+  }
+  .work-card:hover::after {
+    box-shadow: inset 0 0 0 1.5px var(--tint);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #library[open] {
+    animation: open-library 0.26s ease-out;
+  }
+  @keyframes open-library {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  .work-card img {
+    transition: transform 0.65s cubic-bezier(0.15, 0.55, 0.3, 1);
+  }
+  .disc,
+  .work-card::after {
+    transition: all 0.23s ease;
+  }
+  @media (hover: hover) {
+    .work-card:hover img,
+    .work-card:focus-visible img {
+      transform: scale(1.055);
+    }
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  #library {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    --edge: var(--gutter);
+  }
+  .library-heading {
+    padding-top: calc(var(--top) + 15px);
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+  #library-count {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  #works {
+    grid-template-columns: 1fr;
+    padding-bottom: calc(var(--bottom) + 20px);
+  }
+  .work-card {
+    aspect-ratio: 2.31;
+    max-height: 238px;
+  }
+  .compact .work-card {
+    max-height: clamp(
+      132px,
+      calc(
+        (100dvh - var(--top) - var(--bottom) - 99px - (var(--work-count) - 1) * var(--gap)) /
+        var(--work-count)
+      ),
+      238px
+    );
+  }
+  .card-title {
+    font-size: min(8.7cqw, 40px);
+  }
+  .featured .card-title {
+    font-size: min(8cqw, 40px);
+  }
+  .card-caption .card-artist {
+    font-size: clamp(9px, 3.1cqw, 13px);
+  }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  #library {
+    width: min(96vw, 177dvh);
+    max-height: calc(100dvh - var(--top) - var(--bottom));
+    --edge: 16px;
+    --gap: 10px;
+    border-radius: 12px;
+  }
+  .library-heading {
+    padding-block: 4px;
+  }
+  .library-heading h2 {
+    font-size: 29px;
+  }
+  .work-card {
+    aspect-ratio: 2.25;
+    padding: 4%;
+  }
+  .compact .featured {
+    aspect-ratio: 4.55;
+    padding: 2%;
+  }
+  .work-card .selection {
+    font-size: 9px;
+  }
+}
+
+/* Two wider paintings for the latest performances, six below. */
+@media (min-width: 1000px) and (min-height: 640px) {
+  #works.paired {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .paired .work-card {
+    grid-column: span 2;
+    aspect-ratio: 1.8;
+  }
+  .paired .work-card:nth-child(-n + 2) {
+    grid-column: span 3;
+    aspect-ratio: 2.4;
+    padding: 4.2%;
+  }
+  .paired .work-card:nth-child(-n + 2) .card-title {
+    font-size: 7.24cqw;
+  }
+}
+.work-card[data-category="orchestra"] .card-title {
+  font-size: min(7.5cqw, 38px);
+  text-wrap: balance;
+}

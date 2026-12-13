@@ -1,0 +1,6 @@
+<svg viewBox="0 0 42 44" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#f4d395" stroke-linecap="round" stroke-linejoin="round">
+  <title>Cadenza lyre</title>
+  <path stroke-width="2.1" d="M12 5C5 7 6 13 8 19S8 32 21 38C34 32 32 25 34 19S37 7 30 5M12 5C16 9 10 14 6 10M30 5C26 9 32 14 36 10M13 40H29"/>
+  <path stroke-width="1.7" d="M10 15Q21 20 32 15M14 17V26L17 31M28 17V26L25 31M18.5 18V32L21 34L23.5 32V18"/>
+  <path stroke="none" fill="#f4d395" d="M21 1Q22 9 27 9Q22 10 21 15Q20 10 15 9Q20 9 21 1Z"/>
+</svg>

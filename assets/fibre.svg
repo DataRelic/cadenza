@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="172">
+  <title>Paper grain</title>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".87" numOctaves="3" seed="23" stitchTiles="stitch"/>
+    <!-- Encode the darkening in the tile's alpha channel so the moving
+         score never has to blend against the whole paper surface. -->
+    <feColorMatrix type="saturate" values="0" result="grey"/>
+    <feColorMatrix color-interpolation-filters="sRGB" type="matrix" values="
+       0 0 0 0 0
+       0 0 0 0 0
+       0 0 0 0 0
+      -1 0 0 0 1"/>
+    <feComposite operator="in" in2="grey"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#grain)" opacity=".8"/>
+</svg>

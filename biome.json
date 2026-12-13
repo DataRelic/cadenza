@@ -1,0 +1,20 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!!**/.generated",
+      "!!**/dist",
+      "!!**/test-results",
+      "!!**/playwright-report",
+      "!!tools/piano_sources.json",
+      "!!tools/vsco_sources.json",
+      "!!tools/orchestra_sources.json",
+      "!!**/pnpm-lock.yaml"
+    ]
+  },
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "formatter": { "enabled": true, "indentStyle": "space", "lineWidth": 105 },
+  "javascript": { "formatter": { "semicolons": "asNeeded", "quoteStyle": "double" } },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } }
+}

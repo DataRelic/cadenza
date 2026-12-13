@@ -1,0 +1,248 @@
+/* The lake replaces both the keyboard and the vertical piano roll. */
+#viewer[data-presentation="ensemble"] {
+  --sheet: min(39.6dvh, 29vw);
+  grid-template-rows: minmax(0, 1fr) var(--sheet) calc(var(--bar) + var(--bottom));
+  --part-size: clamp(16px, 1.48vw, 30px);
+  --indent: calc(7.14 * var(--part-size));
+}
+#viewer[data-presentation="ensemble"].no-score {
+  grid-template-rows: minmax(0, 1fr) calc(var(--bar) + var(--bottom));
+}
+[data-presentation="ensemble"] #stage::after {
+  opacity: 0.52;
+}
+/* Keep the first violin legible where a reflection catches the sun. */
+[data-presentation="ensemble"] #roll {
+  background: linear-gradient(transparent 53%, #06111b66 62%, #06111b38 71%, transparent 92%);
+}
+[data-presentation="ensemble"] .work,
+[data-presentation="ensemble"] .analysis {
+  top: calc(var(--masthead) + 2.34dvh);
+}
+[data-presentation="ensemble"] .work {
+  max-width: 45%;
+}
+[data-presentation="ensemble"] .work h1 {
+  font-size: min(3.96vw, 6.42dvh);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0.04em 0 0.06em;
+}
+[data-presentation="ensemble"] .analysis h2 {
+  font-size: min(3vw, 5dvh);
+  margin: 0.08em 0;
+}
+@media (min-width: 1060px) and (min-height: 581px) {
+  [data-presentation="ensemble"] .eyebrow {
+    font-size: min(1vw, 1.66dvh);
+    letter-spacing: 0.19em;
+  }
+  [data-presentation="ensemble"] .masthead::after {
+    background: linear-gradient(90deg, #ebd8b67d, #ebd8b638, #ebd8b67d);
+  }
+}
+[data-presentation="ensemble"] .subtitle,
+[data-presentation="ensemble"] #harmony {
+  font-size: min(1.69vw, 2.67dvh);
+}
+[data-presentation="ensemble"] #catalogue {
+  font-size: 0.94em;
+  font-style: italic;
+  font-weight: 500;
+}
+[data-presentation="ensemble"] .legend {
+  display: grid;
+  top: 58.3%;
+  bottom: 9.5%;
+  left: 9.25%;
+  right: auto;
+  gap: 0;
+  align-items: stretch;
+  font-size: clamp(12px, 1.08vw, 22px);
+  letter-spacing: 0.01em;
+}
+[data-presentation="ensemble"] .legend li {
+  gap: 0.69em;
+  padding: 0;
+}
+[data-presentation="ensemble"] .legend li::before {
+  width: 0.59em;
+  height: 0.59em;
+  box-shadow: 0 0 12px var(--tone);
+}
+[data-presentation="ensemble"] .legend [data-family="woodwind"]::before {
+  box-sizing: border-box;
+  background: #0a2425;
+  border: max(1.5px, 0.13em) solid var(--tone);
+}
+:is([data-presentation="ensemble"], [data-presentation="orchestra"]) #paper {
+  padding: clamp(10px, 1.9dvh, 25px) 2.4vw clamp(12px, 2.4dvh, 32px) calc(1.7vw + var(--indent));
+  background:
+    linear-gradient(#d09d4726, transparent 8%, transparent 90%, #d7bc8520),
+    radial-gradient(ellipse at 50% 35%, #fff8e9, #fbf0d9 99%);
+  color: #191716;
+}
+:is([data-presentation="ensemble"], [data-presentation="orchestra"]) #engraving {
+  width: min(100cqw, calc(116cqh * var(--ratio)));
+}
+#part-labels {
+  position: absolute;
+  right: 100%;
+  width: var(--indent, clamp(30px, 3.55vw, 72px));
+  height: 100%;
+  top: 0;
+  font: 600 var(--part-size, 1rem) / 1 var(--serif);
+  display: grid;
+  place-items: center;
+}
+#part-labels svg {
+  display: block;
+  fill: currentColor;
+  width: 1.8em;
+  height: 1.8em;
+  order: -1;
+}
+#part-labels > svg {
+  width: 72%;
+  height: auto;
+  aspect-ratio: 64 / 54;
+}
+#part-labels span {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+#part-labels span::before {
+  content: "";
+  display: block;
+  width: 0.42em;
+  height: 0.42em;
+  transform: rotate(45deg);
+  background: var(--tone);
+  filter: saturate(170%) brightness(0.78);
+}
+@media (min-width: 610px) and (orientation: portrait) {
+  #viewer[data-presentation="ensemble"] #scene {
+    inset: auto 0 0;
+    height: calc(100% - min(13.6dvh, 23%));
+    object-position: var(--focus-x, 50%) center;
+    mask-image: linear-gradient(transparent, black 18%);
+  }
+}
+@media (min-width: 610px) and (max-width: 969px) {
+  #viewer[data-presentation="ensemble"] {
+    --sheet: min(30dvh, 26vw);
+  }
+  [data-presentation="ensemble"] .legend {
+    font-size: 12px;
+    left: 6%;
+  }
+  [data-presentation="ensemble"] .work {
+    max-width: 48%;
+  }
+  [data-presentation="ensemble"] .work h1 {
+    font-size: 4.25vw;
+  }
+  [data-presentation="ensemble"] .analysis h2 {
+    font-size: 3.58vw;
+  }
+  [data-presentation="ensemble"] .subtitle,
+  [data-presentation="ensemble"] #harmony {
+    font-size: 1.9vw;
+  }
+}
+@media (min-aspect-ratio: 2 / 1) and (min-height: 581px) {
+  #viewer[data-presentation="ensemble"] {
+    --sheet: 34dvh;
+  }
+  #viewer[data-presentation="ensemble"]:not(.no-score) #scene {
+    object-position: var(--focus-x, 50%) 20%;
+  }
+  #viewer[data-presentation="ensemble"]:not(.no-score) .legend {
+    top: 65%;
+    bottom: 4.5%;
+  }
+}
+@media (orientation: portrait) and (max-width: 609px) {
+  #viewer[data-presentation="ensemble"] {
+    --sheet: min(22dvh, 44vw);
+    --part-size: clamp(12px, 3.4vw, 18px);
+    --indent: calc(6.82 * var(--part-size));
+    grid-template-rows: minmax(0, 1fr) var(--analysis) var(--sheet) calc(var(--bar) + var(--bottom));
+  }
+  #viewer[data-presentation="ensemble"].no-score {
+    grid-template-rows: minmax(0, 1fr) var(--analysis) calc(var(--bar) + var(--bottom));
+  }
+  #viewer[data-presentation="ensemble"] #scene {
+    height: clamp(53%, calc(100% - var(--caption-end, 35%) + 26px), 100%);
+    object-position: var(--focus-x, 50%) center;
+    mask-image: linear-gradient(transparent, black 15%);
+  }
+  [data-presentation="ensemble"] .work {
+    max-width: none;
+    top: calc(var(--masthead) + 1.85dvh);
+  }
+  [data-presentation="ensemble"] .work h1 {
+    font-size: min(9.23vw, 4.85dvh);
+  }
+  [data-presentation="ensemble"] .subtitle {
+    font-size: min(4.35vw, 2.02dvh);
+  }
+  [data-presentation="ensemble"] .analysis {
+    top: auto;
+  }
+  [data-presentation="ensemble"] .analysis h2 {
+    font-size: clamp(18px, 5.25vw, 28px);
+  }
+  [data-presentation="ensemble"] .legend {
+    top: 64%;
+    bottom: 5%;
+    left: var(--gutter);
+    font-size: clamp(10px, 2.85vw, 14px);
+  }
+  [data-presentation="ensemble"] .legend li {
+    gap: 0.5em;
+  }
+  :is([data-presentation="ensemble"], [data-presentation="orchestra"]) #paper {
+    padding: 3px var(--gutter) 11px calc(max(10px, var(--gutter) - 9px) + var(--indent));
+  }
+  #part-labels span {
+    gap: 0.34em;
+  }
+  #part-labels span svg {
+    width: 1.65em;
+    height: 1.65em;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  #viewer[data-presentation="ensemble"] #scene {
+    object-position: var(--focus-x, 50%) 2%;
+  }
+  #viewer[data-presentation="ensemble"] {
+    --sheet: 29dvh;
+    --part-size: clamp(12px, 3.5dvh, 16px);
+    --indent: calc(7.2 * var(--part-size));
+  }
+  [data-presentation="ensemble"] .work h1 {
+    font-size: min(4.3vw, 7.2dvh);
+  }
+  [data-presentation="ensemble"] .analysis h2 {
+    font-size: 5.7dvh;
+  }
+  [data-presentation="ensemble"] .subtitle,
+  [data-presentation="ensemble"] #harmony {
+    font-size: min(1.96vw, 3.45dvh);
+  }
+  [data-presentation="ensemble"] .legend {
+    top: 61%;
+    bottom: 3.5%;
+    font-size: clamp(9px, 2.64dvh, 12px);
+  }
+  :is([data-presentation="ensemble"], [data-presentation="orchestra"]) #paper {
+    padding-block: 1.7dvh;
+  }
+}

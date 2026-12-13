@@ -1,0 +1,713 @@
+{
+  "title": "In the Hall of the Mountain King",
+  "composer": "Edvard Grieg",
+  "year": "1888",
+  "collection": "Peer Gynt · Suite No. 1",
+  "catalogue": "Op. 46, IV",
+  "presentation": "orchestra",
+  "score": "score.musicxml",
+  "art": "hall.webp",
+  "description": "A muffled horn sounds in the dark. Peer Gynt has strayed into the mountain king’s hall. The cellos and basses pluck out four tentative steps. Listen for the bassoons stealing their tune, then the violins carrying it up into the light. The march gains speed as each new group joins the chase. Just when the hall seems full, the orchestra vanishes, leaving a single kettledrum.",
+  "scene": {
+    "accent": "#ffdc92",
+    "surface": "#142128",
+    "shadow": "#070f16",
+    "focus": [50, 25],
+    "zoom": 1,
+    "lookahead": 1.95,
+    "atmosphere": "embers",
+    "lights": [
+      {
+        "x": 0.47,
+        "y": 0.237,
+        "radius": 0.022,
+        "color": "#f67b26",
+        "family": "brass",
+        "kind": "point"
+      },
+      {
+        "x": 0.531,
+        "y": 0.237,
+        "radius": 0.022,
+        "color": "#f67b26",
+        "family": "brass",
+        "kind": "point"
+      },
+      {
+        "x": 0.5,
+        "y": 0.471,
+        "radius": 0.117,
+        "color": "#ffb445",
+        "kind": "arch"
+      },
+      {
+        "x": 0.104,
+        "y": 0.382,
+        "radius": 0.092,
+        "color": "#f37d23",
+        "family": "percussion",
+        "kind": "wash"
+      },
+      {
+        "x": 0.896,
+        "y": 0.38,
+        "radius": 0.092,
+        "color": "#f37d23",
+        "family": "percussion",
+        "kind": "wash"
+      },
+      {
+        "x": 0.501,
+        "y": 0.129,
+        "radius": 0.016,
+        "color": "#ffd669",
+        "kind": "jewel",
+        "family": "percussion"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "piccolo",
+      "instrument": "Piccolo",
+      "family": "woodwind",
+      "pan": -0.32,
+      "balanceDb": -9.6,
+      "staves": [
+        {
+          "name": "Piccolo",
+          "number": 1,
+          "color": "#66e9e1"
+        }
+      ]
+    },
+    {
+      "id": "flute",
+      "instrument": "Flute",
+      "family": "woodwind",
+      "pan": -0.21,
+      "balanceDb": -6,
+      "staves": [
+        {
+          "name": "Flutes",
+          "number": 1,
+          "color": "#66e9e1"
+        }
+      ]
+    },
+    {
+      "id": "oboe",
+      "instrument": "Oboe",
+      "family": "woodwind",
+      "pan": 0.12,
+      "balanceDb": -4.5,
+      "staves": [
+        {
+          "name": "Oboes",
+          "number": 1,
+          "color": "#66e9e1"
+        }
+      ]
+    },
+    {
+      "id": "clarinet",
+      "instrument": "Clarinet",
+      "family": "woodwind",
+      "pan": -0.1,
+      "balanceDb": -4,
+      "staves": [
+        {
+          "name": "Clarinets in A",
+          "number": 1,
+          "color": "#66e9e1"
+        }
+      ]
+    },
+    {
+      "id": "bassoon1",
+      "instrument": "Bassoon",
+      "family": "woodwind",
+      "pan": 0.21,
+      "balanceDb": -0.5,
+      "staves": [
+        {
+          "name": "Bassoon I",
+          "number": 1,
+          "color": "#66e9e1"
+        }
+      ]
+    },
+    {
+      "id": "bassoon2",
+      "instrument": "Bassoon",
+      "family": "woodwind",
+      "pan": 0.31,
+      "balanceDb": -2.2,
+      "staves": [
+        {
+          "name": "Bassoon II",
+          "number": 1,
+          "color": "#66e9e1"
+        }
+      ]
+    },
+    {
+      "id": "horn12",
+      "instrument": "Horn",
+      "family": "brass",
+      "pan": -0.36,
+      "balanceDb": -1.5,
+      "staves": [
+        {
+          "name": "Horns I & II",
+          "number": 1,
+          "color": "#ffc363"
+        }
+      ]
+    },
+    {
+      "id": "horn34",
+      "instrument": "Horn",
+      "family": "brass",
+      "pan": -0.28,
+      "balanceDb": -4,
+      "staves": [
+        {
+          "name": "Horns III & IV",
+          "number": 1,
+          "color": "#ffc363"
+        }
+      ]
+    },
+    {
+      "id": "trumpet",
+      "instrument": "Trumpet",
+      "family": "brass",
+      "pan": 0.03,
+      "balanceDb": -4.1,
+      "staves": [
+        {
+          "name": "Trumpets",
+          "number": 1,
+          "color": "#ffc363"
+        }
+      ]
+    },
+    {
+      "id": "timpani",
+      "instrument": "Timpani",
+      "family": "percussion",
+      "pan": -0.13,
+      "balanceDb": 2.5,
+      "staves": [
+        {
+          "name": "Timpani",
+          "number": 1,
+          "color": "#beadff"
+        }
+      ]
+    },
+    {
+      "id": "tenor",
+      "instrument": "Trombone",
+      "family": "brass",
+      "pan": 0.24,
+      "balanceDb": -3.6,
+      "staves": [
+        {
+          "name": "Trombones",
+          "number": 1,
+          "color": "#ffc363"
+        }
+      ]
+    },
+    {
+      "id": "bassTbn",
+      "instrument": "Bass trombone",
+      "family": "brass",
+      "pan": 0.36,
+      "balanceDb": -4.6,
+      "staves": [
+        {
+          "name": "Bass trb.",
+          "number": 1,
+          "color": "#ffc363"
+        }
+      ]
+    },
+    {
+      "id": "tuba",
+      "instrument": "Tuba",
+      "family": "brass",
+      "pan": 0.46,
+      "balanceDb": -2.1,
+      "staves": [
+        {
+          "name": "Tuba",
+          "number": 1,
+          "color": "#ffc363"
+        }
+      ]
+    },
+    {
+      "id": "drum",
+      "instrument": "Bass drum",
+      "family": "percussion",
+      "pan": 0.09,
+      "balanceDb": -0.8,
+      "staves": [
+        {
+          "name": "Bass drum",
+          "number": 1,
+          "color": "#beadff"
+        }
+      ]
+    },
+    {
+      "id": "cymbal",
+      "instrument": "Cymbals",
+      "family": "percussion",
+      "pan": 0.24,
+      "balanceDb": -8.8,
+      "staves": [
+        {
+          "name": "Cymbals",
+          "number": 1,
+          "color": "#beadff"
+        }
+      ]
+    },
+    {
+      "id": "violin1",
+      "instrument": "Violin",
+      "family": "strings",
+      "pan": -0.48,
+      "balanceDb": 0.4,
+      "staves": [
+        {
+          "name": "Violins I",
+          "number": 1,
+          "color": "#ff91a1"
+        }
+      ]
+    },
+    {
+      "id": "violin2",
+      "instrument": "Violin",
+      "family": "strings",
+      "pan": -0.18,
+      "balanceDb": -1.4,
+      "staves": [
+        {
+          "name": "Violins II",
+          "number": 1,
+          "color": "#ff91a1"
+        }
+      ]
+    },
+    {
+      "id": "viola",
+      "instrument": "Viola",
+      "family": "strings",
+      "pan": 0.05,
+      "balanceDb": -1.7,
+      "staves": [
+        {
+          "name": "Violas",
+          "number": 1,
+          "color": "#ff91a1"
+        }
+      ]
+    },
+    {
+      "id": "cello",
+      "instrument": "Cello",
+      "family": "strings",
+      "pan": 0.26,
+      "balanceDb": 0.6,
+      "staves": [
+        {
+          "name": "Cellos",
+          "number": 1,
+          "color": "#ff91a1"
+        }
+      ]
+    },
+    {
+      "id": "bass",
+      "instrument": "Double bass",
+      "family": "strings",
+      "pan": 0.49,
+      "balanceDb": 0.2,
+      "staves": [
+        {
+          "name": "Basses",
+          "number": 1,
+          "color": "#ff91a1"
+        }
+      ]
+    }
+  ],
+  "seating": [
+    [
+      {
+        "name": "Horns",
+        "parts": ["horn12", "horn34"]
+      },
+      {
+        "name": "Trumpets",
+        "parts": ["trumpet"]
+      },
+      {
+        "name": "Trombones",
+        "parts": ["tenor"]
+      },
+      {
+        "name": "Bass trb.",
+        "parts": ["bassTbn"]
+      },
+      {
+        "name": "Tuba",
+        "parts": ["tuba"]
+      },
+      {
+        "name": "Timpani",
+        "parts": ["timpani"]
+      },
+      {
+        "name": "Bass drum",
+        "parts": ["drum"]
+      },
+      {
+        "name": "Cymbals",
+        "parts": ["cymbal"]
+      }
+    ],
+    [
+      {
+        "name": "Violins I",
+        "parts": ["violin1"]
+      },
+      {
+        "name": "Violins II",
+        "parts": ["violin2"]
+      },
+      {
+        "name": "Violas",
+        "parts": ["viola"]
+      },
+      {
+        "name": "Cellos",
+        "parts": ["cello"]
+      },
+      {
+        "name": "Basses",
+        "parts": ["bass"]
+      },
+      {
+        "name": "Piccolo",
+        "parts": ["piccolo"]
+      },
+      {
+        "name": "Flutes",
+        "parts": ["flute"]
+      },
+      {
+        "name": "Oboes",
+        "parts": ["oboe"]
+      },
+      {
+        "name": "Clarinets",
+        "parts": ["clarinet"]
+      },
+      {
+        "name": "Bassoons",
+        "parts": ["bassoon1", "bassoon2"]
+      }
+    ]
+  ],
+  "credit": {
+    "edition": "C. F. Peters, Leipzig, plate 7188 (1888) · IMSLP 521719",
+    "source": "https://imslp.org/wiki/Special:ReverseLookup/521719",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "Cadenza transcribed the orchestral score into a listening edition with written transpositions, timed ornaments, section dynamics and a shaped accelerando. Muted horns stand in for the stopped sound. The low trombone uses the tenor library’s bass register. The score follows selected staves."
+  },
+  "analysis": [
+    {
+      "from": 1,
+      "to": 5,
+      "name": "The threshold",
+      "description": "A stopped horn, then plucked strings",
+      "focus": ["horn12", "cello"],
+      "staves": ["horn12", "cello", "bassoon1", "bass"],
+      "heading": "Beneath the mountain"
+    },
+    {
+      "from": 6,
+      "to": 9,
+      "name": "A low reply",
+      "description": "The bassoons steal the tune",
+      "focus": ["bassoon1", "cello"],
+      "staves": ["bassoon1", "cello", "bassoon2", "horn12"]
+    },
+    {
+      "from": 10,
+      "to": 13,
+      "name": "Climbing",
+      "description": "The cellos reach for a higher step",
+      "focus": ["cello", "bassoon1"],
+      "staves": ["cello", "bassoon1", "bass", "horn12"]
+    },
+    {
+      "from": 14,
+      "to": 17,
+      "name": "Two shadows",
+      "description": "The bassoons move in octaves",
+      "focus": ["bassoon1", "bassoon2"],
+      "staves": ["bassoon1", "bassoon2", "cello", "drum"]
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "name": "Familiar steps",
+      "description": "The first four notes return",
+      "focus": ["cello", "bass"],
+      "staves": ["cello", "bass", "bassoon2", "drum"]
+    },
+    {
+      "from": 22,
+      "to": 25,
+      "name": "The turn",
+      "description": "A descending bass opens the way",
+      "focus": ["bassoon1", "bass"],
+      "staves": ["bassoon1", "bass", "cello", "drum"]
+    },
+    {
+      "from": 26,
+      "to": 29,
+      "name": "High footsteps",
+      "description": "The violins pluck the march",
+      "focus": ["violin1", "viola"],
+      "staves": ["violin1", "viola", "violin2", "flute"],
+      "heading": "Across the galleries"
+    },
+    {
+      "from": 30,
+      "to": 33,
+      "name": "A quick answer",
+      "description": "Five viola notes in a single beat",
+      "focus": ["oboe", "viola"],
+      "staves": ["oboe", "viola", "clarinet", "bassoon1"]
+    },
+    {
+      "from": 34,
+      "to": 37,
+      "name": "Higher still",
+      "description": "The flutes mark the offbeats",
+      "focus": ["violin1", "flute"],
+      "staves": ["violin1", "flute", "clarinet", "cello"]
+    },
+    {
+      "from": 38,
+      "to": 41,
+      "name": "The pursuit",
+      "description": "Oboe and clarinet take the lead",
+      "focus": ["oboe", "clarinet"],
+      "staves": ["oboe", "clarinet", "bassoon2", "cello"]
+    },
+    {
+      "from": 42,
+      "to": 45,
+      "name": "A distant drum",
+      "description": "The timpani join the march",
+      "focus": ["violin1", "timpani"],
+      "staves": ["violin1", "timpani", "horn34", "cello"]
+    },
+    {
+      "from": 46,
+      "to": 49,
+      "name": "Bows down",
+      "description": "The strings trade rapid turns",
+      "focus": ["oboe", "violin1"],
+      "staves": ["oboe", "violin1", "viola", "tuba"]
+    },
+    {
+      "from": 50,
+      "to": 53,
+      "name": "Full force",
+      "description": "Cymbals answer the bass drum",
+      "focus": ["violin1", "trumpet"],
+      "staves": ["violin1", "trumpet", "drum", "cymbal"],
+      "heading": "The hall erupts"
+    },
+    {
+      "from": 54,
+      "to": 57,
+      "name": "The brass reply",
+      "description": "Trombones punch the offbeats",
+      "focus": ["violin2", "tenor"],
+      "staves": ["violin2", "tenor", "bassTbn", "tuba"]
+    },
+    {
+      "from": 58,
+      "to": 61,
+      "name": "Above the crowd",
+      "description": "The piccolo cuts through the brass",
+      "focus": ["piccolo", "trumpet"],
+      "staves": ["piccolo", "trumpet", "violin1", "timpani"]
+    },
+    {
+      "from": 62,
+      "to": 65,
+      "name": "A rising floor",
+      "description": "The low brass lift the bass line",
+      "focus": ["horn12", "tuba"],
+      "staves": ["horn12", "tuba", "bassTbn", "violin2"]
+    },
+    {
+      "from": 66,
+      "to": 69,
+      "name": "Faster still",
+      "description": "Three string lines climb together",
+      "focus": ["violin1", "violin2"],
+      "staves": ["violin1", "violin2", "viola", "bass"],
+      "heading": "The final chase"
+    },
+    {
+      "from": 70,
+      "to": 73,
+      "name": "Closing in",
+      "description": "The horns take up the rhythm",
+      "focus": ["horn12", "cello"],
+      "staves": ["horn12", "cello", "timpani", "clarinet"]
+    },
+    {
+      "from": 74,
+      "to": 75,
+      "name": "Two blows",
+      "description": "A quick run before each reply",
+      "focus": ["violin2", "drum"],
+      "staves": ["violin2", "drum", "flute", "cymbal"]
+    },
+    {
+      "from": 76,
+      "to": 77,
+      "name": "An escape",
+      "description": "The winds race on alone above",
+      "focus": ["flute", "oboe"],
+      "staves": ["flute", "oboe", "bassoon1", "horn34"]
+    },
+    {
+      "from": 78,
+      "to": 79,
+      "name": "Another pair",
+      "description": "Low thuds and a high retort",
+      "focus": ["piccolo", "tuba"],
+      "staves": ["piccolo", "tuba", "cymbal", "violin1"]
+    },
+    {
+      "from": 80,
+      "to": 81,
+      "name": "One more run",
+      "description": "The strings join the answer",
+      "focus": ["violin1", "oboe"],
+      "staves": ["violin1", "oboe", "clarinet", "cello"]
+    },
+    {
+      "from": 82,
+      "to": 85,
+      "name": "Seven echoes",
+      "description": "A whisper grows into a roar",
+      "focus": ["violin2", "horn12"],
+      "staves": ["violin2", "horn12", "timpani", "cymbal"],
+      "heading": "The last word"
+    },
+    {
+      "from": 86,
+      "to": 88,
+      "name": "The last word",
+      "description": "A drum roll fills the silence",
+      "focus": ["timpani", "piccolo"],
+      "staves": ["timpani", "piccolo", "clarinet", "cymbal"]
+    }
+  ],
+  "performance": {
+    "tailSec": 2.5,
+    "accent": [4, -2, 0, -2, 2, -3, 0, -1],
+    "rubatoMs": [0, 3, -1, 2, -2, 3, 0, 2],
+    "ensemble": {
+      "room": 1.82,
+      "gainDb": 1.5
+    },
+    "phrasing": [
+      [1, 0.804348, 64],
+      [2, 0.73913, 47],
+      [3, 0.76087, 46],
+      [4.5, 0.775362, 49],
+      [5.5, 0.746377, 54],
+      [6, 0.76087, 47],
+      [8, 0.782609, 52],
+      [9.5, 0.76087, 55],
+      [10, 0.789855, 53],
+      [12.5, 0.804348, 55],
+      [13.5, 0.768116, 56],
+      [14, 0.789855, 50],
+      [16, 0.804348, 56],
+      [17.65, 0.789855, 56],
+      [18, 0.775362, 48],
+      [20, 0.797101, 51],
+      [21.5, 0.782609, 52],
+      [22, 0.811594, 51],
+      [24, 0.826087, 56],
+      [25.7, 0.804348, 55],
+      [26, 0.826087, 53],
+      [28, 0.84058, 55],
+      [29.8, 0.833333, 56],
+      [30, 0.833333, 54],
+      [32, 0.855072, 57],
+      [34, 0.847826, 57],
+      [36, 0.869565, 59],
+      [38, 0.891304, 61],
+      [40, 0.913043, 64],
+      [42, 0.927536, 65],
+      [44.5, 0.971014, 69],
+      [46, 0.992754, 72],
+      [48, 1.028986, 77],
+      [49.92, 1.072464, 88],
+      [50, 0.993506, 95],
+      [53, 1.012987, 94],
+      [54, 1.019481, 95],
+      [57, 1.045455, 96],
+      [58, 1.064935, 97],
+      [61, 1.090909, 96],
+      [62, 1.103896, 98],
+      [65, 1.116883, 99],
+      [66, 1.136364, 101],
+      [69, 1.175325, 103],
+      [70, 1.194805, 105],
+      [73, 1.227273, 106],
+      [73.75, 1.181818, 109],
+      [74, 1.038961, 110],
+      [75, 1.077922, 108],
+      [76, 1.142857, 77],
+      [77.5, 1.207792, 101],
+      [78, 1.11039, 109],
+      [79, 1.136364, 108],
+      [80, 1.175325, 86],
+      [81.8, 1.253247, 111],
+      [82, 1.136364, 112],
+      [83, 1.168831, 112],
+      [84, 1.175325, 54],
+      [84.42, 1.201299, 69],
+      [85, 1.233766, 86],
+      [85.86, 1.279221, 115],
+      [86, 1.136364, 75],
+      [86.5, 1.045455, 44],
+      [87, 1.051948, 63],
+      [87.9, 1.012987, 114],
+      [88, 0.948052, 123],
+      [88.5, 0.941558, 116]
+    ]
+  }
+}

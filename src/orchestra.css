@@ -1,0 +1,159 @@
+#viewer[data-presentation="orchestra"] {
+  --sheet: min(34.8dvh, 26vw);
+  --part-size: clamp(14px, 1.32vw, 29px);
+  --indent: calc(9 * var(--part-size));
+  grid-template-rows: minmax(0, 1fr) var(--sheet) calc(var(--bar) + var(--bottom));
+}
+#viewer[data-presentation="orchestra"].no-score {
+  grid-template-rows: minmax(0, 1fr) calc(var(--bar) + var(--bottom));
+}
+#viewer[data-presentation="orchestra"] #scene {
+  inset: auto;
+  transform: none;
+  object-fit: fill;
+  mask-image: none;
+}
+[data-presentation="orchestra"] #stage::after {
+  background:
+    linear-gradient(0deg, #020a10da, #05101972 26%, transparent 44%),
+    linear-gradient(
+      90deg,
+      #020912bf,
+      #02091270 24%,
+      transparent 42%,
+      transparent 58%,
+      #02091270 76%,
+      #020912bf
+    );
+}
+[data-presentation="orchestra"] .work,
+[data-presentation="orchestra"] .analysis {
+  top: calc(var(--masthead) + 1.9dvh);
+}
+[data-presentation="orchestra"] .work {
+  max-width: 34%;
+}
+[data-presentation="orchestra"] .work h1 {
+  font-size: min(3.92vw, 5.85dvh);
+  line-height: 0.96;
+  letter-spacing: -0.024em;
+  margin: 0.095em 0 0.145em;
+}
+[data-presentation="orchestra"] .analysis h2 {
+  font-size: min(3.28vw, 5.26dvh);
+  line-height: 1.03;
+  margin: 0.11em 0 0.17em;
+}
+[data-presentation="orchestra"] .subtitle,
+[data-presentation="orchestra"] #harmony {
+  font-size: min(1.63vw, 2.43dvh);
+}
+[data-presentation="orchestra"] #catalogue {
+  font-size: 0.9em;
+  font-style: italic;
+}
+[data-presentation="orchestra"] #legend {
+  position: absolute;
+  display: block;
+  inset: 0;
+  pointer-events: none;
+  list-style: none;
+  font-size: var(--name-size);
+  letter-spacing: 0.025em;
+  line-height: 1;
+  text-shadow:
+    0 1px 5px #010811,
+    0 0 6px #000;
+}
+[data-presentation="orchestra"] #legend li {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  gap: calc(0.21 * var(--instrument));
+  transform: translate(-50%, calc(-0.5 * var(--instrument)));
+  white-space: nowrap;
+  color: #e5e3d9;
+}
+[data-presentation="orchestra"] .legend li::before {
+  display: none;
+}
+[data-presentation="orchestra"] #legend svg {
+  display: block;
+  fill: currentColor;
+  color: var(--tone);
+  width: var(--instrument);
+  height: var(--instrument);
+}
+[data-presentation="orchestra"] #legend [data-playing] {
+  color: white;
+  font-weight: 700;
+}
+[data-presentation="orchestra"] #legend [data-playing] svg {
+  color: #fffff2;
+  filter: drop-shadow(0 0 5px var(--tone));
+}
+@media (min-width: 610px) and (max-width: 969px) {
+  #viewer[data-presentation="orchestra"] {
+    --sheet: min(28dvh, 27vw);
+  }
+  [data-presentation="orchestra"] .work {
+    max-width: 37%;
+  }
+  [data-presentation="orchestra"] .subtitle,
+  [data-presentation="orchestra"] #harmony {
+    font-size: 1.91vw;
+  }
+}
+@media (orientation: portrait) and (max-width: 609px) {
+  #viewer[data-presentation="orchestra"] {
+    --sheet: min(19.5dvh, 40vw);
+    --part-size: clamp(11px, 3.35vw, 17px);
+    --indent: calc(8.15 * var(--part-size));
+    grid-template-rows: minmax(0, 1fr) var(--analysis) var(--sheet) calc(var(--bar) + var(--bottom));
+  }
+  #viewer[data-presentation="orchestra"].no-score {
+    grid-template-rows: minmax(0, 1fr) var(--analysis) calc(var(--bar) + var(--bottom));
+  }
+  #viewer[data-presentation="orchestra"] #stage {
+    background: var(--shadow);
+  }
+  [data-presentation="orchestra"] #stage::after {
+    background: linear-gradient(0deg, #040b13ef, #061019a6 33%, transparent 49%);
+  }
+  [data-presentation="orchestra"] .analysis {
+    top: auto;
+  }
+  [data-presentation="orchestra"] .analysis h2 {
+    font-size: clamp(17px, 5.2vw, 28px);
+  }
+  [data-presentation="orchestra"] .work {
+    max-width: none;
+    top: calc(var(--masthead) + 1dvh);
+  }
+  [data-presentation="orchestra"] .work h1 {
+    font-size: min(6.88vw, 3.75dvh);
+    line-height: 1;
+    margin: 0.07em 0 0.16em;
+  }
+  [data-presentation="orchestra"] .subtitle {
+    font-size: min(4vw, 1.98dvh);
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  #viewer[data-presentation="orchestra"] {
+    --sheet: 29dvh;
+    --part-size: clamp(11px, 3.36dvh, 16px);
+    --indent: calc(8.4 * var(--part-size));
+  }
+  [data-presentation="orchestra"] .work,
+  [data-presentation="orchestra"] .analysis {
+    top: calc(var(--masthead) + 1.05dvh);
+  }
+  [data-presentation="orchestra"] .work h1 {
+    font-size: min(3.55vw, 5.65dvh);
+  }
+  [data-presentation="orchestra"] .subtitle,
+  [data-presentation="orchestra"] #harmony {
+    font-size: min(2vw, 3.3dvh);
+  }
+}

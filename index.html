@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070f1c" />
+    <meta name="description" content="Choose a piano, chamber or orchestral performance. Follow the players through an illustrated landscape and read the score as it unfolds." />
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+    <title>Cadenza</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="tiles" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6C9 4.2 5 4 2 5v14c3-1 7-.8 10 1 3-1.8 7-2 10-1V5c-3-1-7-.8-10 1Zm0 0v14"/>
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+      <symbol id="contract" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/></symbol>
+      <symbol id="score" viewBox="0 0 24 24">
+        <path d="M13 5H3m8 4H3m8 4H3m5 4H3m13 1V5c0 3 6 3 5.5 8M16 17.8c0 3-6 4.5-6 1.4s6-4.5 6-1.4Z"/>
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4.1a1.2 1.2 0 0 1 1.8-1l13 7.9a1.2 1.2 0 0 1 0 2l-13 7.9a1.2 1.2 0 0 1-1.8-1Z"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5.5" y="3.5" width="4.5" height="17" rx="1"/><rect x="14" y="3.5" width="4.5" height="17" rx="1"/></g></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 5a.9.9 0 0 1 1.4-.8l10.2 7.1a.9.9 0 0 1 0 1.4L6.4 19.8A.9.9 0 0 1 5 19Z"/><path d="M19 5v14" stroke-width="2.3"/></symbol>
+      <symbol id="repeat" viewBox="0 0 24 24"><path d="M16 2.5 19.5 6 16 9.5M19 6H7a4 4 0 0 0-4 4v2m5 9.5L4.5 18 8 14.5M5 18h12a4 4 0 0 0 4-4v-2"/></symbol>
+      <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM15.5 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+      <symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.4 7M4 4v6h6" stroke-width="2"/></symbol>
+      <symbol id="spinner" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9" stroke-width="2"/></symbol>
+      <!-- Ink silhouettes for the score. The openings in the bouts show the paper. -->
+      <g id="bowed-neck">
+        <path d="M-1.8-5.3-1.5-20c-4-6.3 7-6.3 3 0L1.8-5.3Z"/>
+        <path d="M-4-20.4h4v1.7h-4zm4 1.9h4v1.7H0zm-4 2h4v1.7h-4zm4 2h4v1.7H0z"/>
+      </g>
+      <path id="bowed-body" fill-rule="evenodd" d="
+        M0-6.3C-6-6.3-8-3.8-8.3.4q0 1.7-1.6 3.3c5.8-.9 6.2 7.6-1.1 7.4
+        C-7.3 14-15.5 24 0 24s7.3-10 11-12.9C3.7 11 4.1 2.8 9.9 3.7Q8.3 2 8.3.4C8-3.8 6-6.3 0-6.3Z
+        M-1-5h2l.6 13h-3.2ZM-2.7 12h5.4L.9 21H-.9Z
+        M-3.7 5c1.7-.7 1.7 1.8.4 1.9-1 1.2-.1 6.3-2.3 6.3-1.4 0-1.2-1.9.1-1.9 1.2-1 .1-5.6 1.8-6.3Z
+        M3.7 5c-1.7-.7-1.7 1.8-.4 1.9 1 1.2.1 6.3 2.3 6.3 1.4 0 1.2-1.9-.1-1.9-1.2-1-.1-5.6-1.8-6.3Z"/>
+      <symbol id="instrument-violin" viewBox="-25 -25 50 50">
+        <g transform="rotate(36)"><use href="#bowed-neck"/><use href="#bowed-body"/></g>
+      </symbol>
+      <symbol id="instrument-viola" viewBox="-26 -26 52 52">
+        <g transform="rotate(20) scale(1.13 1.04)"><use href="#bowed-neck"/><use href="#bowed-body"/></g>
+      </symbol>
+      <symbol id="instrument-cello" viewBox="-29 -29 58 58">
+        <g transform="translate(0 -3) scale(1.21 1)"><use href="#bowed-neck"/><use href="#bowed-body"/></g>
+        <path d="M-1.3 20h2.6l-.6 8H-.7Z"/>
+      </symbol>
+      <symbol id="instrument-flute" viewBox="-26 -26 52 52">
+        <g transform="rotate(-37)">
+          <path fill-rule="evenodd" d="
+            M-27-3H14Q18-6 22-3H27V3H-27Z
+            M15.5-.5a2.5 1.55 0 1 0 5 0 2.5 1.55 0 1 0-5 0
+            M-19 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0
+            M-13 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0
+            M-7 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0
+            M-1 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0
+            M5 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0"/>
+          <path d="M-28-4h2v8h-2zm5 0h2v8h-2zm34 0h2v8h-2zm15 0h2v8h-2zM-24-5H8v1.5h-32ZM-19-6h3v3h-3zm6 0h3v3h-3zm6 0h3v3h-3zm6 0h3v3h-3zm6 0h3v3H5z"/>
+        </g>
+      </symbol>
+      <symbol id="instrument-oboe" viewBox="-26 -26 52 52">
+        <g transform="rotate(16)">
+          <path fill-rule="evenodd" d="
+            M-1.5-25h3l-.65 5v3H3L4.9 14Q5.4 19 8 22V24H-8V22Q-5.4 19-4.9 14L-3-17h2.15v-3Z
+            M-1.3-10a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0
+            M-1.4-5a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 1 0-2.8 0
+            M-1.5 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0
+            M-1.5 6a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0
+            M-1.6 11a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0
+            M-3.5 15h7v1.6h-7Z"/>
+          <path d="M-4-16h8v2h-8ZM-6-9h3v2h-3zm9-3h2.5v3H3zm0 7h3v2H3zm-9 7H6v2h-12Zm0 6h3v3h-3zm9-1h4v2H3Z"/>
+        </g>
+      </symbol>
+      <symbol id="instrument-double-bass" viewBox="-29 -29 58 58">
+        <g transform="rotate(-10) translate(0 -2)">
+          <use href="#bowed-neck"/>
+          <path fill-rule="evenodd" d="M0-10C-4-10-5-6-10-3L-13-1Q-7 5-14 8C-12 11-20 23 0 23S12 11 14 8Q7 5 13-1L10-3C5-6 4-10 0-10ZM-1-8H1L2 6H-2ZM-3 10H3L1 20H-1ZM-5 2Q-8 3-7 8L-9 10Q-6 10-6 5ZM5 2Q8 3 7 8L9 10Q6 10 6 5Z"/>
+          <path d="M-1.6 22h3.2l-.6 7h-2Z"/>
+        </g>
+      </symbol>
+      <symbol id="instrument-piccolo" viewBox="-26 -26 52 52">
+        <g transform="rotate(-34)">
+          <path fill-rule="evenodd" d="M-23-4H23V4H-23ZM14-.5a2.6 1.8 0 1 0 5.2 0 2.6 1.8 0 1 0-5.2 0M-16 0a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0-3.4 0M-10 0a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0-3.4 0M-4 0a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0-3.4 0M2 0a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0-3.4 0"/>
+          <path d="M-23-6h2V6h-2zm30 0h3V6H7zm14 0h2V6h-2zM-18-8H5v2h-23z"/>
+        </g>
+      </symbol>
+      <symbol id="instrument-clarinet" viewBox="-26 -26 52 52">
+        <g transform="rotate(28)">
+          <path fill-rule="evenodd" d="M-2-26h2l3 6v3h1v5H3v24q0 6 6 11v2H-9v-2q6-5 6-11v-24h-1v-5h1ZM-1-10h2v3h-2ZM-1-4h2v3h-2ZM-1 2h2v3h-2ZM-1 8h2v3h-2ZM-4 18H4v2h-8Z"/>
+          <path d="M-5-15h10v2H-5ZM-6-7h4v2h-4Zm9-3h3v2H3ZM-6 0h4v2h-4Zm9-3h4v2H3ZM3 4h3v2H3ZM-5 12H5v2H-5Z"/>
+        </g>
+      </symbol>
+      <symbol id="instrument-bassoon" viewBox="-26 -26 52 52">
+        <g transform="rotate(19)">
+          <path fill-rule="evenodd" d="M1-24h10v3l-1 4v38q0 5-5 5h-7q-4 0-4-4L-5-9h5v24h2v-32ZM-4 18H8v2H-4ZM4-17H8v2H4ZM4-4H7v2H4ZM4 3H7v2H4ZM4 10H7v2H4Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="2.4" d="M-3-7c0-14-14-8-14-2"/>
+          <path d="M-19-11h4v6h-4zM-8-6h4v2H-8ZM-8 1h4v2H-8Zm0 7h4v2H-8ZM9 0h3v3H9Zm0 6h3v3H9Z"/>
+        </g>
+      </symbol>
+      <!-- Coiled tubing and offset bells stay legible in the smaller listening score. -->
+      <symbol id="instrument-horn" viewBox="-27 -27 54 54">
+        <g transform="rotate(-13)">
+          <path d="M1 6C8-1 12-9 10-18L13-20L27 0L24 2Q16-2 7 10Z"/>
+          <g stroke="currentColor" fill="none" stroke-linecap="round">
+            <circle cx="-5" cy="5" r="15.5" stroke-width="4"/>
+            <path stroke-width="2.6" d="M-6-6a11 11 0 1 0 12 12M-6-3a7 7 0 1 0 8 8M-9-9q16 4 15-6h-16q-7 0-12-5m1-3-3 6"/>
+          </g>
+          <path d="M-11-8H2V-5H-11ZM-9-5h2v11h-2zm4 0h2V6h-2zm4 0h2V6h-2z"/>
+        </g>
+      </symbol>
+      <symbol id="instrument-trumpet" viewBox="-27 -27 54 54">
+        <g transform="rotate(-23)">
+          <path d="M-24-5H7C15-5 20-9 23-15H26V9H23C19 1 15-1 7-1H-24Zm-2-2h3v8h-3Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="3.3" d="M5-3h5a6 6 0 0 1 0 12h-23a6 6 0 0 1 0-12h6"/>
+          <path d="M-10-11h3V13h-3zm6 0h3V13h-3zm6 0h3V13H2zM-11-14h5v2h-5zm6 0h5v2h-5zm6 0h5v2H1Z"/>
+        </g>
+      </symbol>
+      <g id="slide">
+        <path d="M-16-9H0Q8-9 12-18H15V4H12Q8-5 0-5H-16Z"/>
+        <path fill="none" stroke="currentColor" stroke-width="3.2" d="M-12-7h-6a6 6 0 0 0 0 12H20a5 5 0 0 1 0 10h-34M-9-6v22M4 5v10"/>
+        <path d="M-16 11h3v8h-3z"/>
+      </g>
+      <symbol id="instrument-trombone" viewBox="-28 -28 56 56">
+        <use href="#slide" transform="rotate(-28)"/>
+      </symbol>
+      <symbol id="instrument-bass-trombone" viewBox="-29 -29 58 58">
+        <g transform="rotate(18)">
+          <use href="#slide"/>
+          <path d="M-16-7h15v3h-15Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="3" d="M-15-6v-8a5 5 0 0 1 10 0v12h-9v7M-2-7v12"/>
+        </g>
+      </symbol>
+      <symbol id="instrument-tuba" viewBox="-27 -27 54 54">
+        <g transform="rotate(-13)">
+          <path d="M-4-24H23v3Q12-16 12-6V9H7V-6Q7-16-4-21Z"/>
+          <g stroke="currentColor" fill="none" stroke-linejoin="round">
+            <path stroke-width="4.3" d="M10 5v4c0 20-30 20-30 0V-4a6 6 0 0 1 12 0V8c0 9 10 9 10 0V0h-15"/>
+            <path stroke-width="2.7" d="M-14-5V9C-14 22 5 20 5 8M-5 7V-10h-4M-2 8V-10H1"/>
+          </g>
+          <path d="M-11 3h16v2h-16ZM-10-13h4v2h-4zm7 0h5v2h-5Z"/>
+        </g>
+      </symbol>
+      <symbol id="instrument-timpani" viewBox="-27 -27 54 54">
+        <path fill-rule="evenodd" d="M-21-5H21C20 20-20 20-21-5ZM-16-3Q-14 6-7 8Q-12 4-13-3ZM-23-10H23V-6H-23Z"/>
+        <path d="M-15 6l3 2-3 13h-4ZM15 6l-3 2 3 13h4ZM-2 13h4v7h-4ZM-11 19H5v3h-16Z"/>
+        <g stroke="currentColor" stroke-width="2.2"><path d="M-24-20-9-12M24-21 8-13"/></g>
+        <circle cx="-8" cy="-14" r="3.6"/><circle cx="7" cy="-14.5" r="3.6"/>
+      </symbol>
+      <symbol id="instrument-bass-drum" viewBox="-27 -27 54 54">
+        <g transform="rotate(-14)">
+          <path fill-rule="evenodd" d="M-6-20a17 20 0 1 0 0 40h10a17 20 0 1 0 0-40ZM-6-17a14 17 0 1 0 0 34 14 17 0 1 0 0-34ZM5-16h6l2 2H7ZM10-10h6l1 2h-6ZM12-2h7v3h-7ZM11 7h6l-1 2h-6ZM7 13h6l-2 2H5Z"/>
+          <circle cx="-5" cy="-2" r="4.5"/><path d="M-6 0-7-3-26 9l2 3Z"/>
+        </g>
+        <path d="M-14 15h3l-2 8h-4Zm24-3h3l5 11h-4Z"/>
+      </symbol>
+      <symbol id="instrument-cymbals" viewBox="-27 -27 54 54">
+        <g transform="rotate(-33)">
+          <path d="M-24-5Q-20-8-8-9Q-6-13 0-13t8 4Q20-8 24-5V-3H-24ZM-3-14v-5h6v5Z"/>
+          <path d="M-20 2Q-16 5-4 6Q-2 10 4 10t8-4Q20 5 26 2V0H-20ZM1 11v6h6v-6Z" transform="rotate(6)"/>
+        </g>
+      </symbol>
+      <symbol id="instrument-grand-piano" viewBox="0 0 64 54">
+        <path d="M8 3Q10 1 13 3l47 20-1.4 3L8 6Zm13 6h2.6l-1 17H20Z"/>
+        <path d="M3 30h7v-6h49q4 0 2 7l-5 6H5q-3 0-3-3v-3ZM6 36h6l-2 16H8Zm45 0h6l-1.5 16h-2.4ZM25 36h4l-1 12h-3Z"/>
+        <path d="M16 36h2l4 9h5v2h-7Zm18 0h2l-6 10h-3ZM22 48h7v2h-8Z"/>
+      </symbol>
+    </svg>
+    <main id="home" aria-labelledby="home-title" hidden>
+      <header class="home-header">
+        <div class="brand"><img src="/assets/icon.svg" alt="" />Cadenza</div>
+        <div class="flourish" aria-hidden="true"></div>
+        <p id="home-count" role="status"></p>
+      </header>
+      <div class="home-heading">
+        <h1 id="home-title">Repertoire</h1>
+        <fieldset id="filters" aria-label="Filter by instrumentation">
+          <button type="button" data-filter="all" aria-pressed="true">
+            <svg aria-hidden="true"><use href="#tiles"/></svg>All works
+          </button>
+          <button type="button" data-filter="piano" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#instrument-grand-piano"/></svg>Piano
+          </button>
+          <button type="button" data-filter="ensemble" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#instrument-violin"/></svg>Ensemble
+          </button>
+          <button type="button" data-filter="orchestra" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#instrument-horn"/></svg>Orchestra
+          </button>
+        </fieldset>
+      </div>
+      <div id="listening-note" hidden>
+        <p id="note-edition"></p>
+        <p id="note-text"></p>
+      </div>
+    </main>
+    <main id="viewer" hidden>
+      <section id="stage" aria-labelledby="title">
+        <img id="scene" alt="" fetchpriority="high" />
+        <canvas id="roll" aria-hidden="true"></canvas>
+        <header class="masthead">
+          <a class="brand" id="home-link" href="/" aria-label="Cadenza home" title="Stop and return to Repertoire"><img src="/assets/icon.svg" alt="" />Cadenza</a>
+          <div class="actions">
+            <button type="button" id="browse" aria-label="Repertoire" title="Repertoire" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#tiles"/></svg><span>Repertoire</span>
+            </button>
+            <button type="button" id="program" aria-label="Program notes" title="Program notes" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#book"/></svg><span>Program notes</span>
+            </button>
+            <span class="divider"></span>
+            <button type="button" id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="work">
+          <p class="eyebrow" id="composer"></p>
+          <h1 id="title">Cadenza</h1>
+          <p class="subtitle"><span id="collection"></span><i class="gem"></i><span id="catalogue"></span></p>
+        </div>
+        <ul class="legend" id="legend"></ul>
+      </section>
+      <canvas id="piano" role="img" aria-label="88-key piano, illuminated by the performance"></canvas>
+      <aside class="analysis" aria-label="Current passage">
+        <p class="eyebrow" id="range"></p>
+        <h2 id="movement">Current passage</h2>
+        <p id="harmony"></p>
+      </aside>
+      <section id="paper" aria-label="Live sheet music">
+        <div id="engraving">
+          <div id="part-labels" aria-hidden="true"></div>
+          <div id="notation"></div>
+          <div id="cursor" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section class="transport" aria-label="Playback controls">
+        <div class="playback">
+          <button type="button" id="previous" title="Previous passage" aria-label="Previous passage">
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </button>
+          <button type="button" id="toggle" aria-label="Play" title="Play">
+            <svg aria-hidden="true"><use href="#play"/></svg>
+          </button>
+          <button type="button" id="forward" title="Next passage" aria-label="Next passage">
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </button>
+        </div>
+        <div class="timeline">
+          <time id="elapsed">0:00</time>
+          <div id="scrubber">
+            <div id="marks" aria-hidden="true"></div>
+            <input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Seek" />
+            <output id="hint" for="seek" aria-hidden="true" hidden></output>
+          </div>
+          <time id="duration"></time>
+        </div>
+        <div class="options">
+          <button type="button" id="loop" title="Repeat piece" aria-label="Repeat piece" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#repeat"/></svg>
+          </button>
+          <button type="button" id="show-score" title="Hide sheet music" aria-label="Sheet music" aria-pressed="true">
+            <svg aria-hidden="true"><use href="#score"/></svg>
+          </button>
+          <span class="divider"></span>
+          <button type="button" id="sound" title="Mute" aria-label="Mute">
+            <svg aria-hidden="true"><use href="#volume"/></svg>
+          </button>
+          <input id="level" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume" />
+        </div>
+      </section>
+      <p class="message" id="notice" role="status" hidden></p>
+    </main>
+    <div id="loading" role="status">
+      <img src="/assets/icon.svg" alt="" />
+      <p>Opening Cadenza…</p>
+      <button type="button" hidden>Try again</button>
+    </div>
+    <dialog id="library" aria-labelledby="library-title">
+      <div class="library-heading">
+        <h2 id="library-title">Repertoire</h2>
+        <p id="library-count"></p>
+        <button type="button" id="dismiss-library" aria-label="Close repertoire" autofocus>
+          <svg aria-hidden="true"><use href="#close"/></svg>
+        </button>
+      </div>
+      <div id="works"></div>
+      <p class="library-message" role="status" hidden></p>
+    </dialog>
+    <template id="work-card">
+      <button type="button" class="work-card">
+        <span class="card-verb"></span>
+        <img alt="" decoding="async" />
+        <span class="selection"><i aria-hidden="true"></i><span></span></span>
+        <span class="card-caption">
+          <span class="card-artist eyebrow"></span>
+          <span class="card-title"></span>
+        </span>
+        <span class="card-action">
+          <span class="disc"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          <span class="length"></span>
+        </span>
+      </button>
+    </template>
+    <dialog id="notes" aria-labelledby="notes-title">
+      <div class="notes-heading">
+        <h2 id="notes-title" class="eyebrow">Program notes</h2>
+        <button type="button" id="dismiss" aria-label="Close program notes" autofocus>
+          <svg aria-hidden="true"><use href="#close"/></svg>
+        </button>
+      </div>
+      <div class="notes-body">
+        <h3 id="notes-name">Cadenza</h3>
+        <p id="notes-byline"></p>
+        <p id="story"></p>
+        <nav id="passages" aria-label="Jump to passage"></nav>
+        <details>
+          <summary>Performance &amp; credits</summary>
+          <p id="edition"></p>
+          <p id="piano-credit">The piano performance was created for Cadenza using retuned and mixed samples from
+            <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noreferrer">Salamander Grand Piano v3</a>
+            by Alexander Holm, mapped by kinwie, under
+            <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>.
+          </p>
+          <p id="ensemble-credit" hidden>Cadenza’s ensemble performance uses
+            <a href="https://versilian-studios.com/vsco-community/" target="_blank" rel="noreferrer">VSCO 2 Community Edition</a>
+            samples recorded by Sam Gossner and Simon Dalzell, edited by Elan Hickler and released under
+            <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0</a>.
+          </p>
+          <p>Engraved with <a href="https://www.verovio.org/" target="_blank" rel="noreferrer">Verovio</a>. Original artwork made for Cadenza with OpenAI image generation. <a href="/fonts.txt" target="_blank" rel="noreferrer">Font licences</a>.</p>
+        </details>
+      </div>
+    </dialog>
+  </body>
+</html>

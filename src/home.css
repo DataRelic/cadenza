@@ -1,0 +1,231 @@
+/* The same paintings fill the index or sit in the smaller player dialog. */
+#home {
+  --gold: #f3ce90;
+  --shadow: #07101e;
+  --gap: clamp(14px, min(2dvh, 1.65vw), 30px);
+  --width: clamp(1060px, 149dvh, 1780px);
+  height: 100dvh;
+  overflow: auto;
+  padding: var(--top) max(var(--gutter), (100% - var(--width)) / 2) calc(var(--bottom) + 3dvh);
+  background:
+    radial-gradient(ellipse at 38% -25%, #253955b3, transparent 62%),
+    linear-gradient(155deg, #0d192a, #08111f 60%, #050c17);
+}
+.home-header,
+.home-heading,
+#filters:where(:not([hidden])) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.home-header {
+  min-height: clamp(56px, 8.5dvh, 118px);
+  gap: 1.5vw;
+  border-bottom: 1px solid #edcd9638;
+}
+.flourish {
+  flex: 1;
+  height: clamp(52px, 8dvh, 108px);
+  background: url("../assets/flourish.svg") center / 100% 100% no-repeat;
+}
+#home-count {
+  color: #efdbb9;
+  font-size: clamp(12px, 1vw, 18px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+.home-heading {
+  min-height: clamp(76px, 11.4dvh, 155px);
+}
+#home-title {
+  margin: 0;
+  font-size: clamp(44px, min(4.5vw, 7.4dvh), 98px);
+  line-height: 1;
+}
+#filters {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  gap: clamp(16px, 2.4vw, 44px);
+  color: #d3dae2;
+}
+#filters button {
+  gap: 0.6em;
+  position: relative;
+  font-size: clamp(13px, 1.04vw, 19px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+#filters button[aria-pressed="true"] {
+  color: var(--gold);
+}
+#filters button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  inset: auto 0 0;
+  background: currentColor;
+}
+#filters svg {
+  width: 1.65em;
+  height: 1.65em;
+  fill: currentColor;
+  stroke: none;
+}
+#filters [data-filter="all"] svg {
+  fill: none;
+  stroke: currentColor;
+  width: 1.25em;
+}
+#home #works {
+  padding: 0;
+  overflow: visible;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#home .work-card {
+  grid-column: auto;
+  aspect-ratio: 2.08;
+  max-height: none;
+  padding: 4.7%;
+}
+#home .card-title {
+  font-size: min(8.15cqw, 54px);
+  text-wrap: balance;
+}
+#home [data-category="orchestra"] .card-title {
+  font-size: min(7.5cqw, 49px);
+}
+#home .card-caption .card-artist {
+  font-size: clamp(10px, 2.65cqw, 16px);
+}
+#home .library-message {
+  position: sticky;
+  top: var(--top);
+  z-index: 1;
+  background: #182537;
+  border-left: 2px solid var(--gold);
+  padding: 12px 16px;
+  margin-bottom: var(--gap);
+}
+#listening-note {
+  max-width: 46em;
+  margin: clamp(18px, 3.2dvh, 40px) auto 0;
+  color: #e6e5e3;
+  font: 500 clamp(20px, 1.58vw, 29px) / 1.35 var(--serif);
+  text-wrap: pretty;
+}
+#note-edition {
+  color: var(--gold);
+  font:
+    600 clamp(12px, 1vw, 18px) / 1.5 Manrope,
+    sans-serif;
+  margin-bottom: 0.8em;
+  letter-spacing: 0.07em;
+}
+@media (min-width: 1000px) and (min-aspect-ratio: 6 / 5) {
+  /* At eight works, two panoramas and six smaller paintings fit the screen. */
+  #home #works[data-count="8"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #home [data-count="8"] .work-card {
+    grid-column: span 2;
+    height: clamp(158px, 23dvh, 320px);
+  }
+  #home [data-count="8"] .work-card:nth-child(-n + 2) {
+    grid-column: span 3;
+    height: clamp(174px, 26dvh, 370px);
+    padding: 4%;
+  }
+  #home [data-count="8"] .work-card:nth-child(-n + 2) .card-title {
+    font-size: min(7.1cqw, 49px);
+  }
+}
+@media (min-width: 700px) {
+  #home #works[data-count="1"] {
+    grid-template-columns: 1fr;
+  }
+  #home [data-count="1"] .work-card {
+    aspect-ratio: 2.54;
+    max-height: max(260px, 54dvh);
+    padding: 4%;
+  }
+  #home [data-count="1"] .card-title {
+    font-size: min(5.2cqw, 82px);
+  }
+  #home [data-count="3"] .work-card:nth-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+    aspect-ratio: 4.16;
+    min-height: min(26dvh, 34vw);
+    padding: 2.4%;
+  }
+  #listening-note {
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 699px) {
+  .home-header {
+    min-height: 58px;
+  }
+  .flourish {
+    display: none;
+  }
+  #home-count {
+    font-size: 11px;
+  }
+  .home-heading {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 16px 0 14px;
+    gap: 6px;
+  }
+  #home-title {
+    font-size: 42px;
+  }
+  #filters {
+    gap: 4px;
+  }
+  #filters button {
+    font-size: clamp(12px, 3.2vw, 16px);
+    gap: 0.32em;
+  }
+  #home #works {
+    grid-template-columns: 1fr;
+  }
+  #home .work-card {
+    aspect-ratio: 2.22;
+    max-height: 260px;
+  }
+  #home [data-count="1"] .work-card {
+    aspect-ratio: 1.4;
+  }
+  #home .card-caption .card-artist {
+    font-size: clamp(10px, 3.1cqw, 14px);
+  }
+}
+@media (max-width: 374px) {
+  #filters svg {
+    display: none;
+  }
+}
+@media (min-width: 560px) and (max-width: 699px) and (orientation: landscape) {
+  .home-heading {
+    flex-direction: row;
+    align-items: center;
+    min-height: 66px;
+    padding: 0;
+  }
+  #home-title {
+    font-size: 34px;
+  }
+  #filters {
+    gap: 12px;
+  }
+  #filters button {
+    font-size: 12px;
+  }
+  #home #works:not([data-count="1"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

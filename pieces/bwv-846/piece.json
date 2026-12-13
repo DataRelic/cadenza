@@ -1,0 +1,86 @@
+{
+  "composer": "Johann Sebastian Bach",
+  "title": "Prelude in C Major",
+  "collection": "The Well-Tempered Clavier, Book I",
+  "catalogue": "BWV 846",
+  "year": "1722",
+  "score": "score.musicxml",
+  "art": "stillwater.webp",
+  "description": "Bach opens the first book of The Well-Tempered Clavier with a single broken chord. Listen for the low G that returns in every measure from 24 to 31. As the harmonies above it grow more restless, that one steady note makes the drop to C feel like coming home.",
+  "parts": [
+    {
+      "id": "P1",
+      "instrument": "Grand piano",
+      "family": "keyboard",
+      "staves": [
+        { "number": 1, "name": "Right hand", "color": "#ffc675" },
+        { "number": 2, "name": "Left hand", "color": "#67e4fa" }
+      ]
+    }
+  ],
+  "credit": {
+    "edition": "Noctave, after Tobias Erbsland’s Mutopia edition",
+    "source": "https://noctavepiano.com/en/sheet-music/bach-prelude-bwv846/",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "analysis": [
+    { "from": 1, "to": 4, "name": "Opening", "description": "Broken chords in C major" },
+    { "from": 5, "to": 8, "name": "Modulation", "description": "A turn toward G major" },
+    { "from": 9, "to": 12, "name": "Cadence in G", "description": "The bass settles on G" },
+    { "from": 13, "to": 16, "name": "Descent", "description": "The bass descends by step" },
+    { "from": 17, "to": 20, "name": "Homecoming", "description": "A brief return to C major" },
+    { "from": 21, "to": 24, "name": "Chromatic turn", "description": "Diminished chords lead to G" },
+    { "from": 25, "to": 28, "name": "Pedal point", "description": "Changing harmonies over G" },
+    { "from": 29, "to": 32, "name": "Resolution", "description": "The bass drops from G to C" },
+    { "from": 33, "to": 35, "name": "Final cadence", "description": "One last flourish over low C" }
+  ],
+  "performance": {
+    "tailSec": 2.8,
+    "accent": [3, -8, -3, 0, 4, -5, -2, 1, 0, -10, -5, -1, 3, -6, -3, -2],
+    "rubatoMs": [0, 11, 9, 3, 0, 8, 2, -3, 0, 10, 6, 1, -3, 5, -1, -8],
+    "phrasing": [
+      [1, 0.94, 52],
+      [2, 1.0, 55],
+      [3, 1.01, 57],
+      [4, 0.97, 50],
+      [4.8, 0.93, 48],
+      [5, 0.98, 54],
+      [6.5, 1.04, 59],
+      [8, 1.01, 54],
+      [9, 1.01, 52],
+      [10, 0.99, 56],
+      [10.85, 0.9, 51],
+      [11, 0.94, 48],
+      [12, 1.01, 56],
+      [13.5, 1.045, 59],
+      [14, 1.05, 63],
+      [15.5, 1.025, 55],
+      [17, 1.07, 60],
+      [18, 1.02, 63],
+      [18.8, 0.94, 54],
+      [19, 0.96, 49],
+      [21, 1.01, 54],
+      [22.5, 1.04, 64],
+      [23, 1.02, 70],
+      [23.9, 0.9, 57],
+      [24, 0.96, 52],
+      [25, 0.99, 48],
+      [26.5, 1.02, 58],
+      [27.5, 1.04, 63],
+      [28.4, 1.01, 70],
+      [29.5, 1.01, 60],
+      [30, 1.01, 65],
+      [31.3, 0.96, 68],
+      [31.95, 0.84, 55],
+      [32, 0.95, 51],
+      [33, 0.98, 55],
+      [33.8, 0.93, 50],
+      [34, 0.92, 54],
+      [34.4, 0.93, 62],
+      [34.75, 0.8, 51],
+      [34.94, 0.55, 42],
+      [35, 0.69, 46]
+    ]
+  }
+}

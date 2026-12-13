@@ -1,0 +1,212 @@
+{
+  "title": "Gymnopédie No. 1",
+  "composer": "Erik Satie",
+  "collection": "Trois Gymnopédies",
+  "catalogue": "Lent et douloureux",
+  "year": "1888",
+  "score": "score.musicxml",
+  "art": "swan.webp",
+  "description": "A bass note on the first beat, a soft chord on the second, and space to let them ring. Satie gives us four measures of this quiet sway before the melody enters. Listen for the two endings. The first leaves a bright F sharp inside the last chord. The second lowers it by a semitone, and the same dance ends in shadow.",
+  "scene": {
+    "accent": "#ecc49b",
+    "surface": "#0b1c20",
+    "shadow": "#071719",
+    "focus": [58, 65],
+    "zoom": 1.17,
+    "lookahead": 5.8,
+    "atmosphere": "fireflies"
+  },
+  "parts": [
+    {
+      "id": "P1",
+      "instrument": "Grand piano",
+      "family": "keyboard",
+      "staves": [
+        {
+          "number": 1,
+          "name": "Right hand",
+          "color": "#ffc58c",
+          "voices": [1, 2, 3, 4]
+        },
+        {
+          "number": 2,
+          "name": "Left hand",
+          "color": "#7af6d9",
+          "voices": [5, 6, 7, 8]
+        }
+      ]
+    }
+  ],
+  "credit": {
+    "edition": "Evin Robertson · Mutopia Project",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37",
+    "license": "Public domain",
+    "licenseUrl": "https://www.mutopiaproject.org/legal.html#publicdomain"
+  },
+  "analysis": [
+    {
+      "from": 1,
+      "to": 4,
+      "name": "First steps",
+      "description": "Two chords sway over G and D"
+    },
+    {
+      "from": 5,
+      "to": 12,
+      "name": "The melody",
+      "description": "A long F sharp hangs in the air"
+    },
+    {
+      "from": 13,
+      "to": 21,
+      "name": "Second phrase",
+      "description": "The bass slips away from D"
+    },
+    {
+      "from": 22,
+      "to": 26,
+      "name": "Over the pedal",
+      "description": "A rising line above low D"
+    },
+    {
+      "from": 27,
+      "to": 31,
+      "name": "A darker turn",
+      "description": "F natural colours the ascent"
+    },
+    {
+      "from": 32,
+      "to": 39,
+      "name": "First ending",
+      "description": "A cadence in D major"
+    },
+    {
+      "from": 40,
+      "to": 43,
+      "name": "The return",
+      "description": "The opening sway begins again"
+    },
+    {
+      "from": 44,
+      "to": 51,
+      "name": "An echo",
+      "description": "The melody settles on F sharp"
+    },
+    {
+      "from": 52,
+      "to": 60,
+      "name": "The long line",
+      "description": "The bass moves beneath a held E"
+    },
+    {
+      "from": 61,
+      "to": 65,
+      "name": "Over the pedal",
+      "description": "The repeated D returns"
+    },
+    {
+      "from": 66,
+      "to": 70,
+      "name": "Last ascent",
+      "description": "A climb through F natural"
+    },
+    {
+      "from": 71,
+      "to": 78,
+      "name": "Second ending",
+      "description": "The final chord turns to D minor"
+    }
+  ],
+  "performance": {
+    "tailSec": 3.2,
+    "accent": [2, -2, -5],
+    "rubatoMs": [0, 28, 12],
+    "piano": {
+      "lowerBalance": -3,
+      "melodyBoost": 4,
+      "releaseSec": 1.04,
+      "room": 1.18,
+      "pedal": [[1, 78, 1]],
+      "gainDb": 1.7
+    },
+    "phrasing": [
+      [1, 0.91, 44],
+      [2, 0.98, 45],
+      [3, 0.99, 46],
+      [4.8, 0.93, 41],
+      [5, 0.97, 40],
+      [6, 1.02, 46],
+      [7.5, 1.04, 52],
+      [8, 0.95, 48],
+      [9, 0.94, 42],
+      [10, 1.01, 41],
+      [11, 1, 39],
+      [12.8, 0.94, 38],
+      [13, 0.97, 41],
+      [14, 1.03, 47],
+      [15.65, 1.05, 52],
+      [16, 0.95, 50],
+      [17, 0.98, 47],
+      [18, 0.94, 46],
+      [19, 0.96, 40],
+      [20, 1.02, 42],
+      [21.7, 0.92, 39],
+      [22, 0.99, 43],
+      [23, 1.04, 48],
+      [24.6, 1.08, 52],
+      [25, 0.99, 49],
+      [26.5, 0.91, 41],
+      [27, 1.01, 46],
+      [28, 1.05, 56],
+      [28.8, 1, 53],
+      [29, 0.98, 47],
+      [30, 0.95, 43],
+      [31.6, 0.89, 41],
+      [32, 0.94, 44],
+      [33, 1.03, 50],
+      [34, 0.99, 46],
+      [35, 1.04, 50],
+      [36, 1.02, 53],
+      [37, 0.97, 45],
+      [38, 0.86, 39],
+      [39, 0.79, 37],
+      [40, 0.95, 42],
+      [42, 1.02, 44],
+      [43.7, 0.93, 40],
+      [44, 0.99, 39],
+      [45, 1.02, 44],
+      [46.65, 1.05, 50],
+      [47, 1, 46],
+      [48, 0.95, 41],
+      [50, 1.01, 39],
+      [51.8, 0.94, 38],
+      [52, 0.98, 40],
+      [53, 1.03, 46],
+      [54.5, 1.06, 54],
+      [55, 0.98, 49],
+      [56, 0.99, 45],
+      [57, 0.94, 43],
+      [58, 0.98, 40],
+      [59, 1.01, 39],
+      [60.7, 0.93, 37],
+      [61, 0.98, 42],
+      [62, 1.04, 48],
+      [63.6, 1.07, 52],
+      [64, 0.99, 49],
+      [65.4, 0.9, 42],
+      [66, 1.02, 46],
+      [67, 1.06, 56],
+      [68, 1, 49],
+      [69, 0.96, 44],
+      [70.7, 0.9, 40],
+      [71, 0.94, 42],
+      [72, 1.01, 49],
+      [73, 1.02, 47],
+      [74, 1.01, 50],
+      [75, 0.97, 47],
+      [76, 0.9, 41],
+      [77, 0.8, 38],
+      [78, 0.67, 35]
+    ]
+  }
+}
